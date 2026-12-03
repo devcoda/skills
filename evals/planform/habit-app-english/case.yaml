@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: habit-app-english
+expected_outcome: |
+  A working standalone HTML questionnaire in English (questions and UI) covering the habit
+  tracker with AI coach: target users, MVP, iOS/Android, AI provider and cost, privacy of mood
+  data, freemium/App Store billing, notifications, with priorities, options and recommendations.

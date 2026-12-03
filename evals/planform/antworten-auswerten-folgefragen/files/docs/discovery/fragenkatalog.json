@@ -1,0 +1,207 @@
+{
+ "project": "Pfotenplan",
+ "subtitle": "Discovery-Interview",
+ "lang": "de",
+ "catalogVersion": "2026-11-20.1",
+ "answersPath": "docs/discovery/antworten.json",
+ "topics": [
+  {
+   "id": "ZG",
+   "title": "1. Zielgruppe & Kernszenario"
+  },
+  {
+   "id": "MVP",
+   "title": "2. MVP-Umfang"
+  },
+  {
+   "id": "KT",
+   "title": "3. Konten & Rollen"
+  },
+  {
+   "id": "ZA",
+   "title": "4. Bezahlung & Provision"
+  },
+  {
+   "id": "VT",
+   "title": "5. Vertrauen & Sicherheit"
+  },
+  {
+   "id": "DS",
+   "title": "6. Datenschutz & Recht"
+  }
+ ],
+ "questions": [
+  {
+   "id": "ZG-01",
+   "prio": "b",
+   "type": "m",
+   "q": "Wer soll Pfotenplan nutzen?",
+   "why": "Bestimmt beide Seiten des Marktplatzes und die Ansprache.",
+   "opts": [
+    "Hundebesitzer in Großstädten",
+    "Hundebesitzer auf dem Land",
+    "Studierende als Sitter",
+    "Professionelle Hundebetreuer mit Gewerbe"
+   ],
+   "rec": "ac",
+   "recWhy": "Dichte Nachfrage plus flexibles Angebot – leichtester Start für beide Marktseiten."
+  },
+  {
+   "id": "ZG-02",
+   "prio": "b",
+   "type": "s",
+   "q": "Welches Kernszenario muss am Tag 1 funktionieren?",
+   "why": "Der erste Ende-zu-Ende-Ablauf richtet sich danach.",
+   "opts": [
+    "Gassi-Gehen (1–2 Stunden)",
+    "Tagesbetreuung",
+    "Urlaubsbetreuung über Nacht"
+   ],
+   "rec": "a",
+   "recWhy": "Kurz, häufig, geringes Risiko."
+  },
+  {
+   "id": "MVP-01",
+   "prio": "b",
+   "type": "m",
+   "q": "Was ist im MVP ausdrücklich ausgeschlossen?",
+   "why": "Schützt vor Scope-Creep.",
+   "opts": [
+    "Native Apps",
+    "Online-Bezahlung",
+    "Bewertungen",
+    "Chat zwischen Besitzer und Sitter",
+    "Versicherung"
+   ],
+   "rec": "ae",
+   "recWhy": "Web-App und Versicherungspartner können später kommen."
+  },
+  {
+   "id": "MVP-02",
+   "prio": "m",
+   "type": "s",
+   "q": "In welcher Stadt starten Sie?",
+   "why": "Ein Marktplatz braucht lokale Dichte.",
+   "opts": [
+    "Eine Stadt",
+    "Mehrere Städte gleichzeitig",
+    "Bundesweit"
+   ],
+   "rec": "a",
+   "recWhy": "Dichte schlägt Reichweite."
+  },
+  {
+   "id": "KT-01",
+   "prio": "b",
+   "type": "s",
+   "q": "Kann ein Konto gleichzeitig Besitzer und Sitter sein?",
+   "why": "Beeinflusst Datenmodell und Navigation.",
+   "opts": [
+    "Nein, getrennte Kontotypen",
+    "Ja, ein Konto mit beiden Rollen"
+   ],
+   "rec": "b",
+   "recWhy": "Viele Hundebesitzer sitten auch selbst."
+  },
+  {
+   "id": "KT-02",
+   "prio": "m",
+   "type": "s",
+   "q": "Braucht es eine Admin-Oberfläche?",
+   "why": "Freischaltung von Sittern und Streitfälle.",
+   "opts": [
+    "Nein, Datenbank genügt",
+    "Minimal: Sitter freischalten, sperren",
+    "Vollständig"
+   ],
+   "rec": "b",
+   "recWhy": "Sitter-Freischaltung ist für Vertrauen nötig."
+  },
+  {
+   "id": "ZA-01",
+   "prio": "b",
+   "type": "s",
+   "q": "Wie wird bezahlt?",
+   "why": "Bestimmt Zahlungsanbieter, Rechtsrahmen und Provision.",
+   "opts": [
+    "Bar/direkt zwischen Besitzer und Sitter",
+    "Online über die Plattform mit Provision",
+    "Abo für Besitzer"
+   ],
+   "rec": "b",
+   "recWhy": "Nur so verdient die Plattform verlässlich mit."
+  },
+  {
+   "id": "ZA-02",
+   "prio": "m",
+   "type": "s",
+   "q": "Welche Provision halten Sie für realistisch?",
+   "why": "Grundlage der Preisgestaltung.",
+   "opts": [
+    "Unter 10 %",
+    "10–15 %",
+    "15–20 %",
+    "Über 20 %"
+   ],
+   "rec": "c",
+   "recWhy": "Übliche Spanne bei Betreuungsplattformen – vor dem Start an Wettbewerbern prüfen."
+  },
+  {
+   "id": "VT-01",
+   "prio": "b",
+   "type": "m",
+   "q": "Wie wird Vertrauen in Sitter hergestellt?",
+   "why": "Hauptsorge der Besitzer.",
+   "opts": [
+    "Ausweisprüfung",
+    "Führungszeugnis",
+    "Bewertungen",
+    "Kennenlerntreffen vor erster Buchung",
+    "Haftpflichtversicherung Pflicht"
+   ],
+   "rec": "acd",
+   "recWhy": "Machbar ohne hohe Kosten; Führungszeugnis schreckt Studierende ab."
+  },
+  {
+   "id": "VT-02",
+   "prio": "m",
+   "type": "s",
+   "q": "Was passiert bei einem Schadensfall?",
+   "why": "Haftungsfragen entscheiden über Vertrauen und Rechtsrisiko.",
+   "opts": [
+    "Klärung direkt zwischen den Parteien",
+    "Plattform vermittelt",
+    "Plattform-Versicherung"
+   ],
+   "rec": "b",
+   "recWhy": "Vermittlung ohne eigene Haftung."
+  },
+  {
+   "id": "DS-01",
+   "prio": "b",
+   "type": "s",
+   "q": "Für welchen Rechtsraum?",
+   "why": "DSGVO, Impressum, AGB.",
+   "opts": [
+    "Deutschland/EU",
+    "International"
+   ],
+   "rec": "a",
+   "recWhy": "Startmarkt."
+  },
+  {
+   "id": "DS-02",
+   "prio": "m",
+   "type": "s",
+   "q": "Wird der Live-Standort beim Gassi-Gehen geteilt?",
+   "why": "Hoher Nutzen, aber sensible Daten.",
+   "opts": [
+    "Nein",
+    "Ja, nur während der Buchung, mit Einwilligung",
+    "Nur Start/Ende-Check-in"
+   ],
+   "rec": "c",
+   "recWhy": "Vertrauen ohne dauerhaftes Tracking."
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="__HTML_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__PAGE_TITLE__</title>
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface2:#eef0f4;--text:#1b1f27;--muted:#5a6272;--border:#d3d8e0;
+  --accent:#4338ca;--accent-t:#fff;--ok:#157347;--warn:#a15c00;--err:#b42318;
+  --block:#b42318;--mvp:#a15c00;--later:#4b5563;--focus:#1d4ed8;
+}
+:root[data-theme=dark]{--bg:#0f1218;--surface:#171b24;--surface2:#212736;--text:#e8ebf2;--muted:#9aa3b5;--border:#323a4d;
+  --accent:#8b8cf8;--accent-t:#10121a;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--block:#f87171;--mvp:#fbbf24;--later:#9ca3af;--focus:#93c5fd;color-scheme:dark}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--bg:#0f1218;--surface:#171b24;--surface2:#212736;--text:#e8ebf2;--muted:#9aa3b5;--border:#323a4d;
+  --accent:#8b8cf8;--accent-t:#10121a;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--block:#f87171;--mvp:#fbbf24;--later:#9ca3af;--focus:#93c5fd;color-scheme:dark}
+}
+:root[data-theme=light]{color-scheme:light}
+header.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+header.top>div{flex:1;min-width:0}
+.theme{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;padding:0 14px}
+.actions .ib{width:40px;padding:0}
+.seg{display:inline-flex}
+.seg button:first-child{border-radius:6px 0 0 6px}
+.seg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.sep{width:1px;height:24px;background:var(--border);margin:0 4px}
+.grow{flex:1}
+.own{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opt.own input[type=text]{flex:1;min-width:200px;width:auto;height:auto;margin-top:0}
+.opt.own label{white-space:nowrap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.top{padding:20px 16px 8px;max-width:1000px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--muted);margin:0}
+.intro{max-width:1000px;margin:0 auto;padding:0 16px;color:var(--muted)}
+main{max-width:1000px;margin:0 auto;padding:0 16px 80px}
+.notice{border:1px solid var(--border);border-left:5px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:8px;margin:12px 0}
+.notice.err{border-left-color:var(--err)}
+.notice strong{display:block}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:2px;min-width:140px;flex:1}
+.field label{font-size:.8rem;color:var(--muted)}
+input[type=search],input[type=text],select,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px}
+button:hover{background:var(--surface2)}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+button.danger{color:var(--err);border-color:var(--err)}
+.progress{margin:6px 0}
+.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.bar>span{display:block;height:100%;background:var(--ok);width:0}
+.ptext{font-size:.85rem;color:var(--muted);margin-top:2px}
+details.sec{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:14px 0}
+details.sec>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▸";transition:transform .15s}
+details.sec[open]>summary::before{transform:rotate(90deg)}
+.secprog{margin-left:auto;font-weight:400;font-size:.85rem;color:var(--muted)}
+.secbar{width:90px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.secbar>span{display:block;height:100%;background:var(--ok);width:0}
+.q{border-top:1px solid var(--border);padding:14px;scroll-margin-top:150px}
+.q[hidden]{display:none}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.qid{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;background:var(--surface2);padding:1px 6px;border-radius:4px}
+.badge{font-size:.75rem;border:1px solid currentColor;border-radius:99px;padding:0 8px}
+.p-b{color:var(--block)}.p-m{color:var(--mvp)}.p-l{color:var(--later)}
+.s-answered{color:var(--ok)}.s-open{color:var(--muted)}.s-deferred{color:var(--warn)}
+.qtitle{font-weight:600;margin:2px 0 4px}
+.why{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.deps{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+fieldset{border:0;padding:0;margin:0 0 8px}
+legend{font-size:.8rem;color:var(--muted);padding:0}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:6px}
+.opt:hover{background:var(--surface2)}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none}
+.rec{font-size:.72rem;background:var(--accent);color:var(--accent-t);border-radius:4px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.recbox{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;margin:6px 0 10px;font-size:.9rem}
+.recbox b{color:var(--accent)}
+.recbox small{display:block;color:var(--muted)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:.9rem}
+.warn{color:var(--err);font-size:.85rem;margin:4px 0 0}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+#live{position:absolute;left:-9999px}
+.srow{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:600px){.toolbar{position:static}.secprog{margin-left:0;width:100%}.field{min-width:100%}.actions .lbl{display:none}.actions button{width:40px;padding:0}.sep{display:none}}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .toolbar,.notice.noprint,button,.recbox button{display:none!important}
+  details.sec{border:0;break-inside:auto}
+  .q{break-inside:avoid;border-top:1px solid #999}
+  :root{--surface:#fff;--surface2:#eee;--border:#999;--text:#000;--muted:#333}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1 id="hTitle"></h1>
+  <p class="sub" id="hSub"></p></div>
+  <button id="bTheme" class="theme" type="button"></button>
+</header>
+<p class="intro" id="hIntro" hidden></p>
+<main>
+  <div class="notice" role="note"><strong id="nSecretT"></strong><span id="nSecretB"></span></div>
+  <div class="notice err" id="storageWarn" hidden role="alert"><strong id="nStoreT"></strong><span id="nStoreB"></span></div>
+  <div class="notice noprint" role="note"><strong id="nHowT"></strong><span id="nHowB"></span></div>
+
+  <div class="toolbar" role="region" id="toolbar">
+    <div class="progress" aria-live="polite">
+      <div class="bar" role="progressbar" id="pbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pfill"></span></div>
+      <div class="ptext" id="ptext"></div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:2"><label for="fSearch" id="lSearch"></label><input id="fSearch" type="search"></div>
+      <div class="field"><label for="fTopic" id="lTopic"></label><select id="fTopic"></select></div>
+      <div class="field"><label for="fPrio" id="lPrio"></label><select id="fPrio"></select></div>
+      <div class="field"><label for="fStatus" id="lStatus"></label><select id="fStatus"></select></div>
+    </div>
+    <div class="actions">
+      <div class="seg">
+        <button id="bExpand" class="ib" type="button"></button>
+        <button id="bCollapse" class="ib" type="button"></button>
+      </div>
+      <span class="sep"></span>
+      <button id="bExport" class="primary" type="button"></button>
+      <button id="bImportBtn" type="button"></button>
+      <input id="bImport" type="file" accept="application/json,.json" hidden>
+      <span class="sep"></span>
+      <button id="bMd" class="ib" type="button"></button>
+      <button id="bPrint" class="ib" type="button"></button>
+      <span class="grow"></span>
+      <button id="bReset" class="danger ib" type="button"></button>
+    </div>
+    <div id="msg" role="status" aria-live="polite" class="ptext"></div>
+  </div>
+
+  <div id="sections"></div>
+  <div id="noMatch" class="empty" hidden></div>
+</main>
+<div id="live" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Katalogdaten (vom Build-Skript eingesetzt) ============ */
+var CATALOG = /*__CATALOG_JSON__*/null;
+
+/* ============ Oberflächentexte ============
+   {p}=answersPath, {n}=Zahlen etc. Catalog.ui überschreibt einzelne Schlüssel (für weitere Sprachen). */
+var UI_BASE = {
+ de:{
+  subtitle:"{sub} · Katalogversion {ver} · läuft komplett lokal, ohne Server",
+  secretT:"Bitte keine Geheimnisse eintragen",
+  secretB:"Tragen Sie hier keine echten API-Keys, Passwörter, Tokens oder Zugangsdaten ein – nur Entscheidungen und Beschreibungen. Die Antworten liegen im Browser (localStorage) und in der exportierten JSON-Datei.",
+  storeT:"Lokaler Speicher nicht verfügbar",
+  storeB:"Ihre Antworten werden <u>nicht</u> automatisch gespeichert (z. B. privates Fenster oder blockierte Website-Daten). Exportieren Sie regelmäßig die JSON-Datei, sonst gehen Eingaben beim Schließen verloren.",
+  howT:"So funktioniert es",
+  howB:"Pro Frage wählen Sie eine oder mehrere vorgegebene Antworten. Passt keine, tragen Sie unter „Eigene Antwort“ Ihre eigene ein. Zu jeder Frage können Sie zusätzlich eine Bemerkung notieren. Die mit <span class=\"rec\">Empfehlung</span> markierte Option ist ein Vorschlag von Claude – <u>keine</u> Entscheidung, bis Sie sie selbst anklicken (oder „Empfehlung übernehmen“ wählen). Unbekanntes können Sie mit „Bewusst offenlassen“ markieren; dann wird mit einer dokumentierten Annahme weitergearbeitet. Nach der Bearbeitung: <b>„Antworten exportieren (JSON)“</b> und die Datei in <code>{p}</code> ablegen (oder den Pfad im Chat nennen).",
+  toolbar:"Filter und Aktionen", progress:"Gesamtfortschritt",
+  search:"Suche (ID, Frage, Antwort)", searchPh:"Stichwort oder ID", topic:"Thema", allTopics:"Alle Themen",
+  prio:"Priorität", status:"Status", all:"Alle",
+  prioB:"MVP-blockierend", prioM:"MVP-relevant", prioL:"Später",
+  stOpen:"Offen", stAnswered:"Beantwortet", stDeferred:"Bewusst offengelassen",
+  expand:"Alle ausklappen", collapse:"Alle einklappen", export:"Antworten exportieren (JSON)", import:"Antworten importieren…", exportShort:"Exportieren", importShort:"Importieren",
+  importAria:"JSON-Datei importieren", md:"Markdown-Zusammenfassung", print:"Drucken", reset:"Zurücksetzen",
+  noMatch:"Keine Fragen entsprechen den Filtern.",
+  why:"Warum relevant: ", deps:"Abhängig von: ", single:"Einfachauswahl", multi:"Mehrfachauswahl",
+  recTag:"Empfehlung", clear:"Auswahl löschen", recHead:"Empfehlung von Claude: ",
+  recNote:"Das ist ein Vorschlag, keine Ihrer Entscheidungen.", recApply:"Empfehlung übernehmen",
+  own:"Eigene Antwort:", ownPh:"Falls keine Option passt", remark:"Bemerkung (optional, keine Geheimnisse)",
+  theme:"Darstellung: ", thAuto:"Automatisch", thLight:"Hell", thDark:"Dunkel",
+  defer:" Bewusst offenlassen – mit dokumentierter Annahme weiterarbeiten",
+  secretWarn:"Achtung: Das sieht nach einem Schlüssel oder Passwort aus. Bitte entfernen – keine Geheimnisse eintragen.",
+  prog:"{a} von {n} beantwortet ({pct} %) · {d} bewusst offengelassen · {o} offen",
+  secDeferred:" (+{d} offengelassen)",
+  exported:"JSON exportiert. Bitte als {p} im Projekt ablegen.",
+  mdDone:"Markdown-Zusammenfassung erstellt.",
+  badStore:"Gespeicherte Daten waren unlesbar und wurden ignoriert.",
+  readErr:"Datei konnte nicht gelesen werden.", importAbort:"Import abgebrochen: ", importCancel:"Import abgebrochen.",
+  importConfirm:"{n} Antworten importieren? Vorhandene Antworten zu diesen Fragen werden überschrieben.",
+  importWarnCount:"\n\nHinweise: {n} Einträge mit Warnungen.", imported:"{n} Antworten importiert.", warnings:" Warnungen: ",
+  resetConfirm:"Wirklich ALLE Antworten löschen? Exportieren Sie vorher eine Sicherung. Dies kann nicht rückgängig gemacht werden.",
+  resetDone:"Alle Antworten zurückgesetzt.",
+  eTooBig:"Die Datei ist größer als 2 MB und wird nicht verarbeitet.", eJson:"Keine gültige JSON-Datei: ",
+  eTop:"Oberste Ebene muss ein JSON-Objekt sein.", eSchema:"Unbekanntes Schema (\"{s}\"). Erwartet: \"{e}\".",
+  eVer:"schemaVersion fehlt oder ist keine Zahl.", eVerHigh:"Die Datei hat Schema-Version {v}, dieser Katalog kennt nur bis {m}.",
+  eAnswers:"Feld \"answers\" fehlt oder ist kein Objekt.",
+  wUnknown:"{id}: Frage existiert in diesem Katalog nicht und wird übersprungen.", wInvalid:"{id}: Eintrag ungültig, übersprungen.",
+  wOpt:"{id}: ungültiger Optionswert \"{v}\" ignoriert.", wSingle:"{id}: Einfachauswahl mit mehreren Werten – nur der erste wird übernommen.",
+  wOwnSingle:"{id}: Einfachauswahl mit Option und eigener Antwort – die eigene Antwort wird übernommen.",
+  mdTitle:"{t}: Antworten", mdStand:"Stand: {d} · Katalogversion {v}",
+  mdProg:"Fortschritt: {a}/{n} beantwortet, {d} bewusst offengelassen, {o} offen.",
+  mdPrio:"Priorität", mdStatus:"Status", mdChoice:"Auswahl", mdOwn:"Eigene Antwort", mdText:"Bemerkung",
+  mdDeferred:"Bewusst offengelassen (Annahme erforderlich)", mdRec:"Claude-Empfehlung (unverbindlich)",
+  fileAnswers:"antworten", fileSummary:"zusammenfassung"
+ },
+ en:{
+  subtitle:"{sub} · Catalog version {ver} · runs entirely locally, no server",
+  secretT:"Please do not enter secrets",
+  secretB:"Do not enter real API keys, passwords, tokens or credentials here – only decisions and descriptions. Answers are stored in your browser (localStorage) and in the exported JSON file.",
+  storeT:"Local storage unavailable",
+  storeB:"Your answers are <u>not</u> saved automatically (e.g. private window or blocked site data). Export the JSON file regularly, otherwise input is lost when you close the page.",
+  howT:"How it works",
+  howB:"For each question, pick one or more of the given answers. If none fits, enter your own under “Own answer”. You can add a remark to every question. The option marked <span class=\"rec\">Recommended</span> is a suggestion by Claude – <u>not</u> a decision until you click it yourself (or choose “Apply recommendation”). Mark unknowns with “Deliberately leave open”; work then continues with a documented assumption. When done: <b>“Export answers (JSON)”</b> and save the file as <code>{p}</code> (or mention its path in the chat).",
+  toolbar:"Filters and actions", progress:"Overall progress",
+  search:"Search (ID, question, answer)", searchPh:"Keyword or ID", topic:"Topic", allTopics:"All topics",
+  prio:"Priority", status:"Status", all:"All",
+  prioB:"Blocks MVP", prioM:"MVP-relevant", prioL:"Later",
+  stOpen:"Open", stAnswered:"Answered", stDeferred:"Deliberately left open",
+  expand:"Expand all", collapse:"Collapse all", export:"Export answers (JSON)", import:"Import answers…", exportShort:"Export", importShort:"Import",
+  importAria:"Import JSON file", md:"Markdown summary", print:"Print", reset:"Reset",
+  noMatch:"No questions match the filters.",
+  why:"Why it matters: ", deps:"Depends on: ", single:"Single choice", multi:"Multiple choice",
+  recTag:"Recommended", clear:"Clear selection", recHead:"Claude's recommendation: ",
+  recNote:"This is a suggestion, not one of your decisions.", recApply:"Apply recommendation",
+  own:"Own answer:", ownPh:"If no option fits", remark:"Remark (optional, no secrets)",
+  theme:"Theme: ", thAuto:"Auto", thLight:"Light", thDark:"Dark",
+  defer:" Deliberately leave open – continue with a documented assumption",
+  secretWarn:"Warning: this looks like a key or password. Please remove it – do not enter secrets.",
+  prog:"{a} of {n} answered ({pct} %) · {d} deliberately left open · {o} open",
+  secDeferred:" (+{d} left open)",
+  exported:"JSON exported. Please save it as {p} in the project.",
+  mdDone:"Markdown summary created.",
+  badStore:"Stored data was unreadable and has been ignored.",
+  readErr:"File could not be read.", importAbort:"Import aborted: ", importCancel:"Import cancelled.",
+  importConfirm:"Import {n} answers? Existing answers to these questions will be overwritten.",
+  importWarnCount:"\n\nNotes: {n} entries with warnings.", imported:"{n} answers imported.", warnings:" Warnings: ",
+  resetConfirm:"Really delete ALL answers? Export a backup first. This cannot be undone.",
+  resetDone:"All answers reset.",
+  eTooBig:"The file is larger than 2 MB and will not be processed.", eJson:"Not a valid JSON file: ",
+  eTop:"Top level must be a JSON object.", eSchema:"Unknown schema (\"{s}\"). Expected: \"{e}\".",
+  eVer:"schemaVersion missing or not a number.", eVerHigh:"The file has schema version {v}, this catalog only knows up to {m}.",
+  eAnswers:"Field \"answers\" missing or not an object.",
+  wUnknown:"{id}: question does not exist in this catalog and is skipped.", wInvalid:"{id}: invalid entry, skipped.",
+  wOpt:"{id}: invalid option value \"{v}\" ignored.", wSingle:"{id}: single choice with several values – only the first is used.",
+  wOwnSingle:"{id}: single choice with option and own answer – the own answer is used.",
+  mdTitle:"{t}: Answers", mdStand:"As of: {d} · Catalog version {v}",
+  mdProg:"Progress: {a}/{n} answered, {d} deliberately left open, {o} open.",
+  mdPrio:"Priority", mdStatus:"Status", mdChoice:"Selection", mdOwn:"Own answer", mdText:"Remark",
+  mdDeferred:"Deliberately left open (assumption required)", mdRec:"Claude's recommendation (non-binding)",
+  fileAnswers:"answers", fileSummary:"summary"
+ }
+};
+var LANG = (CATALOG.lang||"de").slice(0,2);
+var UI = Object.assign({}, UI_BASE[LANG]||UI_BASE.en, CATALOG.ui||{});
+function T(key,vars){ var s=UI[key]; if(s==null) s=key; if(vars) Object.keys(vars).forEach(function(k){ s=s.split("{"+k+"}").join(String(vars[k])); }); return s; }
+
+var CATALOG_VERSION = CATALOG.catalogVersion;
+var SCHEMA = CATALOG.schema;
+var SCHEMA_VERSION = 2;   /* 2: eigene Antwort (own) + Bemerkung (remark); Version 1 wird weiter importiert */
+var LS_KEY = CATALOG.storageKey;
+var ANSWERS_PATH = CATALOG.answersPath || "antworten.json";
+var TOPICS = CATALOG.topics.map(function(t){ return [t.id,t.title]; });
+var QUESTIONS = CATALOG.questions.map(function(q){
+  return {id:q.id,topic:q.topic||q.id.split("-")[0],prio:q.prio||"m",q:q.q,why:q.why||"",type:q.type==="m"?"m":"s",opts:q.opts||[],rec:q.rec||"",recWhy:q.recWhy||"",deps:q.deps||[]};
+});
+
+/* ====================== Zustand ====================== */
+var state = {};   // id -> {v:[], oc:false, o:"", t:"", d:false}  v=Optionen, oc/o=eigene Antwort gewählt/Text, t=Bemerkung, d=bewusst offen
+var storageOk = true;
+var byId = {};
+QUESTIONS.forEach(function(q){ byId[q.id]=q; });
+var LET = "abcdefghijklmnopqrstuvwxyz";
+
+function lsGet(){ try{ return window.localStorage.getItem(LS_KEY); }catch(e){ storageOk=false; return null; } }
+function lsSet(v){ try{ window.localStorage.setItem(LS_KEY,v); return true; }catch(e){ storageOk=false; return false; } }
+function lsDel(){ try{ window.localStorage.removeItem(LS_KEY); }catch(e){ storageOk=false; } }
+function save(){ if(!lsSet(JSON.stringify({schemaVersion:SCHEMA_VERSION,answers:state}))){ showStorageWarn(); } }
+function showStorageWarn(){ document.getElementById("storageWarn").hidden = storageOk; }
+
+function blank(){ return {v:[],oc:false,o:"",t:"",d:false}; }
+function ent(id){ if(!state[id]) state[id]=blank(); return state[id]; }
+function hasOwn(a){ return !!(a && a.oc && (a.o||"").trim()!==""); }
+function status(id){
+  var a=state[id];
+  if(a && (a.v.length>0 || hasOwn(a))) return "answered";
+  if(a && a.d) return "deferred";
+  return "open";
+}
+function load(){
+  var raw=lsGet(); if(!raw) return;
+  try{
+    var o=JSON.parse(raw);
+    if(o && o.answers && typeof o.answers==="object"){
+      Object.keys(o.answers).forEach(function(id){
+        if(!byId[id]) return;
+        var a=o.answers[id];
+        state[id]={v:Array.isArray(a.v)?a.v.filter(function(x){return typeof x==="string";}):[],oc:!!a.oc,o:typeof a.o==="string"?a.o:"",t:typeof a.t==="string"?a.t:"",d:!!a.d};
+      });
+    }
+  }catch(e){ msg(T("badStore"),"err"); }
+}
+
+/* ====================== Rendering ====================== */
+var PRIO = {b:[T("prioB"),"p-b"],m:[T("prioM"),"p-m"],l:[T("prioL"),"p-l"]};
+var STAT = {open:[T("stOpen"),"s-open"],answered:[T("stAnswered"),"s-answered"],deferred:[T("stDeferred"),"s-deferred"]};
+function el(tag,attrs,text){
+  var e=document.createElement(tag);
+  if(attrs) Object.keys(attrs).forEach(function(k){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); });
+  if(text!=null) e.textContent=text;
+  return e;
+}
+var refs = {};
+var secRefs = {};
+
+function buildQuestion(q){
+  var root=el("div",{"class":"q",id:"q-"+q.id,"data-id":q.id});
+  var head=el("div",{"class":"qhead"});
+  head.appendChild(el("span",{"class":"qid"},q.id));
+  head.appendChild(el("span",{"class":"badge "+PRIO[q.prio][1]},PRIO[q.prio][0]));
+  var sb=el("span",{"class":"badge"}); head.appendChild(sb);
+  root.appendChild(head);
+  root.appendChild(el("div",{"class":"qtitle"},q.q));
+  if(q.why) root.appendChild(el("p",{"class":"why"},T("why")+q.why));
+  if(q.deps.length){
+    var d=el("p",{"class":"deps"},T("deps"));
+    q.deps.forEach(function(id,i){
+      var a=el("a",{href:"#q-"+id},id); a.addEventListener("click",function(ev){ev.preventDefault();jumpTo(id);});
+      d.appendChild(a); if(i<q.deps.length-1) d.appendChild(document.createTextNode(", "));
+    });
+    root.appendChild(d);
+  }
+  var inputs=[];
+  var multi=q.type==="m";
+  var fs=el("fieldset"); fs.appendChild(el("legend",null,multi?T("multi"):T("single")));
+  q.opts.forEach(function(label,i){
+    var val=LET[i];
+    var lab=el("label",{"class":"opt"});
+    var inp=el("input",{type:multi?"checkbox":"radio",name:"in-"+q.id,value:val});
+    inp.addEventListener("change",function(){ onOpt(q,inp); });
+    lab.appendChild(inp);
+    var sp=el("span",null,label);
+    if(q.rec.indexOf(val)>=0) sp.appendChild(el("span",{"class":"rec"},T("recTag")));
+    lab.appendChild(sp); fs.appendChild(lab); inputs.push(inp);
+  });
+  /* eigene Antwort: immer vorhanden, als zusätzliche Option derselben Gruppe */
+  var ownRow=el("div",{"class":"opt own"});
+  var oid="o-"+q.id;
+  var oc=el("input",{type:multi?"checkbox":"radio",name:"in-"+q.id,value:"_own",id:oid+"-c","aria-label":T("own")});
+  var ol=el("label",{"for":oid},T("own"));
+  var ot=el("input",{type:"text",id:oid,placeholder:T("ownPh")});
+  oc.addEventListener("change",function(){ onOwnToggle(q,oc.checked); if(oc.checked) ot.focus(); });
+  ot.addEventListener("input",function(){ onOwnText(q,ot.value); });
+  ownRow.appendChild(oc); ownRow.appendChild(ol); ownRow.appendChild(ot); fs.appendChild(ownRow);
+  if(!multi){
+    var clr=el("button",{type:"button"},T("clear")); clr.addEventListener("click",function(){var a=ent(q.id);a.v=[];a.oc=false;syncInputs(q.id);afterChange(q.id);});
+    fs.appendChild(clr);
+  }
+  root.appendChild(fs);
+  if(q.rec){
+    var rb=el("div",{"class":"recbox"});
+    var rl=q.rec.split("").map(function(c){return c.toUpperCase();}).join(", ");
+    rb.appendChild(el("b",null,T("recHead")+rl+" "));
+    if(q.recWhy) rb.appendChild(document.createTextNode("– "+q.recWhy+" "));
+    rb.appendChild(el("small",null,T("recNote")));
+    var ap=el("button",{type:"button"},T("recApply"));
+    ap.addEventListener("click",function(){ var a=ent(q.id); a.v=q.rec.split(""); if(!multi) a.oc=false; syncInputs(q.id); afterChange(q.id); });
+    rb.appendChild(ap); root.appendChild(rb);
+  }
+  var tid="t-"+q.id;
+  var tf=el("div",{"class":"field"});
+  tf.appendChild(el("label",{"for":tid},T("remark")));
+  var ta=el("textarea",{id:tid,rows:"2"});
+  ta.addEventListener("input",function(){ ent(q.id).t=ta.value; checkSecret(q.id); afterChange(q.id); });
+  tf.appendChild(ta); root.appendChild(tf);
+  var warn=el("p",{"class":"warn",hidden:""}); root.appendChild(warn);
+  var meta=el("div",{"class":"meta"});
+  var dl=el("label"); var dc=el("input",{type:"checkbox"}); dc.addEventListener("change",function(){ent(q.id).d=dc.checked;afterChange(q.id);});
+  dl.appendChild(dc); dl.appendChild(document.createTextNode(T("defer")));
+  meta.appendChild(dl); root.appendChild(meta);
+  refs[q.id]={root:root,sb:sb,ta:ta,dc:dc,oc:oc,ot:ot,inputs:inputs,warn:warn};
+  return root;
+}
+var SECRET_RE=/(sk-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*KEY|\b[A-Za-z0-9_\-]{40,}\b|[Pp]asswor[dt]\s*[:=]\s*\S+)/;
+function checkSecret(id){
+  var r=refs[id], bad=SECRET_RE.test(r.ta.value)||SECRET_RE.test(r.ot.value);
+  r.warn.hidden=!bad;
+  r.warn.textContent=bad?T("secretWarn"):"";
+}
+function onOpt(q,inp){
+  var a=ent(q.id);
+  if(q.type==="s"){ if(inp.checked){ a.v=[inp.value]; a.oc=false; } }
+  else{
+    var s=a.v.slice(); var i=s.indexOf(inp.value);
+    if(inp.checked && i<0) s.push(inp.value); if(!inp.checked && i>=0) s.splice(i,1);
+    a.v=s.sort();
+  }
+  syncInputs(q.id); afterChange(q.id);
+}
+function onOwnToggle(q,checked){
+  var a=ent(q.id); a.oc=checked; if(checked && q.type==="s") a.v=[];
+  syncInputs(q.id); afterChange(q.id);
+}
+function onOwnText(q,text){
+  var a=ent(q.id); a.o=text;
+  if(text.trim()!=="" && !a.oc){ a.oc=true; if(q.type==="s") a.v=[]; syncInputs(q.id); }
+  checkSecret(q.id); afterChange(q.id);
+}
+function syncInputs(id){
+  var r=refs[id], a=state[id]||blank();
+  r.inputs.forEach(function(i){ i.checked=a.v.indexOf(i.value)>=0; });
+  r.oc.checked=!!a.oc;
+  if(r.ot.value!==(a.o||"")) r.ot.value=a.o||"";
+  if(r.ta.value!==(a.t||"")) r.ta.value=a.t||"";
+  r.dc.checked=!!a.d;
+  checkSecret(id);
+}
+function afterChange(id){ save(); updateBadge(id); updateProgress(); applyFilters(); }
+function updateBadge(id){
+  var s=status(id), b=refs[id].sb; b.textContent=STAT[s][0]; b.className="badge "+STAT[s][1];
+}
+
+function svg(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; }
+var ICONS = {
+  bExpand:svg('<path d="M7 7l5 5 5-5M7 13l5 5 5-5"/>'),
+  bCollapse:svg('<path d="M7 11l5-5 5 5M7 17l5-5 5 5"/>'),
+  bExport:svg('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'),
+  bImportBtn:svg('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12"/>'),
+  bMd:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l2.5 3L12 9v6M17 9v6M15 13l2 2 2-2"/>'),
+  bPrint:svg('<path d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/><rect x="7" y="13" width="10" height="8" rx="2"/>'),
+  bReset:svg('<path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>')
+};
+/* Icon-Buttons: Icon + (optional) kurze Beschriftung; Langtext als Tooltip und aria-label.
+   Nur eigene, feste Strings – keine Nutzereingaben. */
+var BUTTONS = {bExpand:["expand",null],bCollapse:["collapse",null],bExport:["export","exportShort"],bImportBtn:["import","importShort"],bMd:["md",null],bPrint:["print",null],bReset:["reset",null]};
+function buildButtons(){
+  Object.keys(BUTTONS).forEach(function(id){
+    var b=document.getElementById(id), full=T(BUTTONS[id][0]), short=BUTTONS[id][1];
+    b.innerHTML=ICONS[id]+(short?'<span class="lbl">'+T(short)+'</span>':"");
+    b.setAttribute("title",full); b.setAttribute("aria-label",full);
+  });
+}
+var THEME_KEY = LS_KEY+".theme";
+var THEMES = ["auto","light","dark"];
+var THEME_ICONS = {
+  auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+  light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+};
+function getTheme(){ try{ var t=window.localStorage.getItem(THEME_KEY); return THEMES.indexOf(t)>=0?t:"auto"; }catch(e){ return "auto"; } }
+function applyTheme(t){
+  if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t);
+  var b=document.getElementById("bTheme");
+  /* nur Icon; Text steht im aria-label/Tooltip (feste, eigene Strings – keine Nutzereingaben) */
+  b.innerHTML=THEME_ICONS[t];
+  var label=T("theme")+T(t==="auto"?"thAuto":t==="light"?"thLight":"thDark");
+  b.setAttribute("aria-label",label); b.setAttribute("title",label);
+}
+function cycleTheme(){
+  var t=THEMES[(THEMES.indexOf(getTheme())+1)%THEMES.length];
+  try{ window.localStorage.setItem(THEME_KEY,t); }catch(e){}
+  applyTheme(t);
+}
+function buildChrome(){
+  document.getElementById("hTitle").textContent=CATALOG.title;
+  document.getElementById("hSub").textContent=T("subtitle",{sub:CATALOG.subtitle||"",ver:CATALOG_VERSION});
+  if(CATALOG.intro){ var hi=document.getElementById("hIntro"); hi.textContent=CATALOG.intro; hi.hidden=false; }
+  var html={nSecretT:["secretT",0],nSecretB:["secretB",1],nStoreT:["storeT",0],nStoreB:["storeB",1],nHowT:["howT",0],nHowB:["howB",1]};
+  Object.keys(html).forEach(function(id){
+    var e=document.getElementById(id), v=T(html[id][0],{p:ANSWERS_PATH});
+    if(html[id][1]) e.innerHTML=v; else e.textContent=v;   /* nur eigene UI-Texte, keine Nutzereingaben */
+  });
+  document.getElementById("toolbar").setAttribute("aria-label",T("toolbar"));
+  document.getElementById("pbar").setAttribute("aria-label",T("progress"));
+  var txt={lSearch:"search",lTopic:"topic",lPrio:"prio",lStatus:"status",noMatch:"noMatch"};
+  Object.keys(txt).forEach(function(id){ document.getElementById(id).textContent=T(txt[id]); });
+  buildButtons();
+  document.getElementById("fSearch").setAttribute("placeholder",T("searchPh"));
+  document.getElementById("bImport").setAttribute("aria-label",T("importAria"));
+  var fp=document.getElementById("fPrio");
+  [["",T("all")],["b",T("prioB")],["m",T("prioM")],["l",T("prioL")]].forEach(function(o){ fp.appendChild(el("option",{value:o[0]},o[1])); });
+  var fs=document.getElementById("fStatus");
+  [["",T("all")],["open",T("stOpen")],["answered",T("stAnswered")],["deferred",T("stDeferred")]].forEach(function(o){ fs.appendChild(el("option",{value:o[0]},o[1])); });
+}
+
+function buildAll(){
+  var host=document.getElementById("sections");
+  TOPICS.forEach(function(t){
+    var qs=QUESTIONS.filter(function(q){return q.topic===t[0];});
+    if(!qs.length) return;
+    var det=el("details",{"class":"sec",id:"sec-"+t[0]});
+    var sum=el("summary");
+    sum.appendChild(el("span",null,t[1]));
+    var sp=el("span",{"class":"secprog"}); sum.appendChild(sp);
+    var bar=el("span",{"class":"secbar"}); var fill=el("span"); bar.appendChild(fill); sum.appendChild(bar);
+    det.appendChild(sum);
+    qs.forEach(function(q){ det.appendChild(buildQuestion(q)); });
+    host.appendChild(det);
+    secRefs[t[0]]={det:det,sp:sp,fill:fill,qs:qs};
+  });
+  var fT=document.getElementById("fTopic");
+  fT.appendChild(el("option",{value:""},T("allTopics")));
+  TOPICS.forEach(function(t){ fT.appendChild(el("option",{value:t[0]},t[1])); });
+  QUESTIONS.forEach(function(q){ syncInputs(q.id); updateBadge(q.id); });
+}
+
+function counts(list){
+  var c={answered:0,deferred:0,open:0};
+  list.forEach(function(q){ c[status(q.id)]++; });
+  return c;
+}
+function updateProgress(){
+  var c=counts(QUESTIONS), n=QUESTIONS.length, pct=n?Math.round(c.answered/n*100):0;
+  document.getElementById("pfill").style.width=pct+"%";
+  document.getElementById("pbar").setAttribute("aria-valuenow",String(pct));
+  document.getElementById("ptext").textContent=T("prog",{a:c.answered,n:n,pct:pct,d:c.deferred,o:c.open});
+  Object.keys(secRefs).forEach(function(k){
+    var s=secRefs[k], cc=counts(s.qs);
+    s.sp.textContent=cc.answered+"/"+s.qs.length+(cc.deferred?T("secDeferred",{d:cc.deferred}):"");
+    s.fill.style.width=Math.round(cc.answered/s.qs.length*100)+"%";
+  });
+}
+
+/* ====================== Filter ====================== */
+function answerText(id){
+  var q=byId[id], a=state[id]; if(!a) return "";
+  var parts=a.v.map(function(v){ return q.opts[LET.indexOf(v)]||""; });
+  return parts.join(" ")+" "+(a.o||"")+" "+(a.t||"");
+}
+function applyFilters(){
+  var s=document.getElementById("fSearch").value.trim().toLowerCase();
+  var ft=document.getElementById("fTopic").value, fp=document.getElementById("fPrio").value, fs=document.getElementById("fStatus").value;
+  var active = s||ft||fp||fs, any=false;
+  Object.keys(secRefs).forEach(function(k){
+    var sec=secRefs[k], vis=0;
+    sec.qs.forEach(function(q){
+      var ok=true;
+      if(ft && q.topic!==ft) ok=false;
+      if(fp && q.prio!==fp) ok=false;
+      if(fs && status(q.id)!==fs) ok=false;
+      if(ok && s){
+        var hay=(q.id+" "+q.q+" "+q.why+" "+q.opts.join(" ")+" "+answerText(q.id)).toLowerCase();
+        if(hay.indexOf(s)<0) ok=false;
+      }
+      refs[q.id].root.hidden=!ok; if(ok) vis++;
+    });
+    sec.det.hidden = vis===0;
+    if(vis>0){ any=true; if(active) sec.det.open=true; }
+  });
+  document.getElementById("noMatch").hidden=any;
+}
+function jumpTo(id){
+  ["fSearch","fTopic","fPrio","fStatus"].forEach(function(i){document.getElementById(i).value="";});
+  applyFilters();
+  var q=byId[id]; if(!q) return;
+  secRefs[q.topic].det.open=true;
+  refs[id].root.scrollIntoView({behavior:"smooth",block:"start"});
+  var f=refs[id].root.querySelector("input,textarea"); if(f) f.focus({preventScroll:true});
+}
+
+/* ====================== Export / Import ====================== */
+function msg(text,kind){
+  var m=document.getElementById("msg"); m.textContent=text;
+  m.style.color = kind==="err"?"var(--err)":kind==="ok"?"var(--ok)":"var(--muted)";
+}
+function download(name,mime,content){
+  var blob=new Blob([content],{type:mime}), url=URL.createObjectURL(blob);
+  var a=el("a",{href:url,download:name}); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+function buildExport(){
+  var answers={};
+  Object.keys(state).forEach(function(id){
+    var a=state[id], q=byId[id]; if(!q) return;
+    if(status(id)==="open" && !(a.t||"").trim() && !(a.o||"").trim()) return;
+    answers[id]={values:a.v.slice(),labels:a.v.map(function(v){return q.opts[LET.indexOf(v)]||"";}),own:hasOwn(a)?a.o.trim():"",remark:a.t||"",deferred:!!a.d,status:status(id)};
+  });
+  return {schema:SCHEMA,schemaVersion:SCHEMA_VERSION,catalogVersion:CATALOG_VERSION,exportedAt:new Date().toISOString(),answers:answers};
+}
+function stamp(){ return new Date().toISOString().slice(0,10); }
+function doExport(){
+  download(T("fileAnswers")+"-"+stamp()+".json","application/json",JSON.stringify(buildExport(),null,2));
+  msg(T("exported",{p:ANSWERS_PATH}),"ok");
+}
+function validateImport(text){
+  var errors=[], warnings=[], parsed={};
+  if(text.length>2*1024*1024) return {errors:[T("eTooBig")]};
+  var o; try{ o=JSON.parse(text); }catch(e){ return {errors:[T("eJson")+e.message]}; }
+  if(!o || typeof o!=="object" || Array.isArray(o)) return {errors:[T("eTop")]};
+  if(o.schema!==SCHEMA) errors.push(T("eSchema",{s:String(o.schema),e:SCHEMA}));
+  if(typeof o.schemaVersion!=="number") errors.push(T("eVer"));
+  else if(o.schemaVersion>SCHEMA_VERSION) errors.push(T("eVerHigh",{v:o.schemaVersion,m:SCHEMA_VERSION}));
+  if(!o.answers || typeof o.answers!=="object" || Array.isArray(o.answers)) errors.push(T("eAnswers"));
+  if(errors.length) return {errors:errors};
+  Object.keys(o.answers).forEach(function(id){
+    var q=byId[id], a=o.answers[id];
+    if(!q){ warnings.push(T("wUnknown",{id:id})); return; }
+    if(!a || typeof a!=="object"){ warnings.push(T("wInvalid",{id:id})); return; }
+    var vals=Array.isArray(a.values)?a.values:[];
+    var clean=[];
+    vals.forEach(function(v){
+      var i=typeof v==="string"?LET.indexOf(v):-1;
+      if(typeof v!=="string"||v.length!==1||i<0||i>=q.opts.length) warnings.push(T("wOpt",{id:id,v:v}));
+      else if(clean.indexOf(v)<0) clean.push(v);
+    });
+    if(q.type==="s" && clean.length>1){ warnings.push(T("wSingle",{id:id})); clean=[clean[0]]; }
+    var own=typeof a.own==="string"?a.own.slice(0,5000):"";
+    /* Version 1 kannte nur "text" (Freitext) – wird als Bemerkung übernommen */
+    var t=typeof a.remark==="string"?a.remark.slice(0,20000):(typeof a.text==="string"?a.text.slice(0,20000):"");
+    if(q.type==="s" && own.trim() && clean.length){ warnings.push(T("wOwnSingle",{id:id})); clean=[]; }
+    parsed[id]={v:clean.sort(),oc:own.trim()!=="",o:own,t:t,d:a.deferred===true};
+  });
+  return {errors:[],warnings:warnings,parsed:parsed,catalogVersion:o.catalogVersion};
+}
+function doImport(file){
+  var rd=new FileReader();
+  rd.onerror=function(){ msg(T("readErr"),"err"); };
+  rd.onload=function(){
+    var r=validateImport(String(rd.result));
+    if(r.errors.length){ msg(T("importAbort")+r.errors.join(" "),"err"); return; }
+    var n=Object.keys(r.parsed).length;
+    if(!window.confirm(T("importConfirm",{n:n})+(r.warnings.length?T("importWarnCount",{n:r.warnings.length}):""))) { msg(T("importCancel")); return; }
+    Object.keys(r.parsed).forEach(function(id){ state[id]=r.parsed[id]; syncInputs(id); updateBadge(id); });
+    save(); updateProgress(); applyFilters();
+    msg(T("imported",{n:n})+(r.warnings.length?T("warnings")+r.warnings.join(" | "):""),r.warnings.length?"":"ok");
+  };
+  rd.readAsText(file);
+}
+function buildMarkdown(){
+  var out=["# "+T("mdTitle",{t:CATALOG.title}),"",T("mdStand",{d:stamp(),v:CATALOG_VERSION}),""];
+  var c=counts(QUESTIONS);
+  out.push(T("mdProg",{a:c.answered,n:QUESTIONS.length,d:c.deferred,o:c.open}),"");
+  TOPICS.forEach(function(t){
+    var qs=QUESTIONS.filter(function(q){return q.topic===t[0];}); if(!qs.length) return;
+    out.push("## "+t[1],"");
+    qs.forEach(function(q){
+      var a=state[q.id], s=status(q.id);
+      out.push("### "+q.id+" – "+q.q,"");
+      out.push("- "+T("mdPrio")+": "+PRIO[q.prio][0]+" · "+T("mdStatus")+": "+STAT[s][0]);
+      if(q.deps.length) out.push("- "+T("deps").trim()+" "+q.deps.join(", "));
+      if(a && a.v.length) out.push("- "+T("mdChoice")+": "+a.v.map(function(v){return q.opts[LET.indexOf(v)];}).join("; "));
+      if(hasOwn(a)) out.push("- "+T("mdOwn")+": "+a.o.trim());
+      if(a && (a.t||"").trim()) out.push("- "+T("mdText")+": "+a.t.trim().replace(/\n/g,"\n  "));
+      if(a && a.d) out.push("- "+T("mdDeferred"));
+      if(q.rec) out.push("- "+T("mdRec")+": "+q.rec.split("").map(function(v){return q.opts[LET.indexOf(v)];}).join("; "));
+      out.push("");
+    });
+  });
+  return out.join("\n");
+}
+
+/* ====================== Events ====================== */
+function init(){
+  buildChrome(); applyTheme(getTheme());
+  document.getElementById("bTheme").addEventListener("click",cycleTheme);
+  load(); buildAll(); updateProgress(); showStorageWarn(); applyFilters();
+  ["fSearch","fTopic","fPrio","fStatus"].forEach(function(i){
+    document.getElementById(i).addEventListener(i==="fSearch"?"input":"change",applyFilters);
+  });
+  var secs=function(open){ Object.keys(secRefs).forEach(function(k){ if(!secRefs[k].det.hidden) secRefs[k].det.open=open; }); };
+  document.getElementById("bExpand").addEventListener("click",function(){secs(true);});
+  document.getElementById("bCollapse").addEventListener("click",function(){secs(false);});
+  document.getElementById("bExport").addEventListener("click",doExport);
+  document.getElementById("bImportBtn").addEventListener("click",function(){document.getElementById("bImport").click();});
+  document.getElementById("bImport").addEventListener("change",function(e){ var f=e.target.files[0]; if(f) doImport(f); e.target.value=""; });
+  document.getElementById("bMd").addEventListener("click",function(){ download(T("fileSummary")+"-"+stamp()+".md","text/markdown",buildMarkdown()); msg(T("mdDone"),"ok"); });
+  document.getElementById("bPrint").addEventListener("click",function(){ window.print(); });
+  document.getElementById("bReset").addEventListener("click",function(){
+    if(!window.confirm(T("resetConfirm"))) return;
+    state={}; lsDel(); QUESTIONS.forEach(function(q){syncInputs(q.id);updateBadge(q.id);}); updateProgress(); applyFilters(); msg(T("resetDone"),"ok");
+  });
+  var wasOpen={};
+  window.addEventListener("beforeprint",function(){ Object.keys(secRefs).forEach(function(k){ wasOpen[k]=secRefs[k].det.open; secRefs[k].det.open=true; }); });
+  window.addEventListener("afterprint",function(){ Object.keys(secRefs).forEach(function(k){ secRefs[k].det.open=!!wasOpen[k]; }); });
+}
+init();
+/* Testhaken (nur lesend/neutral): */
+window.__katalog = {QUESTIONS:QUESTIONS,state:function(){return state;},validateImport:validateImport,buildExport:buildExport,buildMarkdown:buildMarkdown,status:status};
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Arbeitsdateien und Testläufe (lokal, enthalten Pfade und Zwischenstände)
+workspace/

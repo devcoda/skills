@@ -1,0 +1,131 @@
+{
+  "schema": "planform/pfotenplan",
+  "schemaVersion": 1,
+  "catalogVersion": "2026-11-20.1",
+  "exportedAt": "2026-11-24T19:42:10.000Z",
+  "answers": {
+    "ZG-01": {
+      "values": [
+        "a",
+        "c"
+      ],
+      "labels": [
+        "Hundebesitzer in Großstädten",
+        "Studierende als Sitter"
+      ],
+      "text": "Eigentlich auch Katzenbesitzer – Katzen brauchen Fütterbesuche, wenn man verreist.",
+      "deferred": false,
+      "status": "answered"
+    },
+    "ZG-02": {
+      "values": [
+        "a"
+      ],
+      "labels": [
+        "Gassi-Gehen (1–2 Stunden)"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "MVP-01": {
+      "values": [
+        "a",
+        "b",
+        "e"
+      ],
+      "labels": [
+        "Native Apps",
+        "Online-Bezahlung",
+        "Versicherung"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "MVP-02": {
+      "values": [
+        "a"
+      ],
+      "labels": [
+        "Eine Stadt"
+      ],
+      "text": "Leipzig",
+      "deferred": false,
+      "status": "answered"
+    },
+    "KT-01": {
+      "values": [
+        "b"
+      ],
+      "labels": [
+        "Ja, ein Konto mit beiden Rollen"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "ZA-01": {
+      "values": [
+        "b"
+      ],
+      "labels": [
+        "Online über die Plattform mit Provision"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "ZA-02": {
+      "values": [],
+      "labels": [],
+      "text": "",
+      "deferred": true,
+      "status": "deferred"
+    },
+    "VT-01": {
+      "values": [
+        "a",
+        "c",
+        "d"
+      ],
+      "labels": [
+        "Ausweisprüfung",
+        "Bewertungen",
+        "Kennenlerntreffen vor erster Buchung"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "VT-02": {
+      "values": [],
+      "labels": [],
+      "text": "",
+      "deferred": true,
+      "status": "deferred"
+    },
+    "DS-01": {
+      "values": [
+        "a"
+      ],
+      "labels": [
+        "Deutschland/EU"
+      ],
+      "text": "",
+      "deferred": false,
+      "status": "answered"
+    },
+    "DS-02": {
+      "values": [
+        "b"
+      ],
+      "labels": [
+        "Ja, nur während der Buchung, mit Einwilligung"
+      ],
+      "text": "Besitzer sollen die Route live auf der Karte sehen.",
+      "deferred": false,
+      "status": "answered"
+    }
+  }
+}

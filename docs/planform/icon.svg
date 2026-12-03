@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Planform">
+  <rect width="96" height="96" rx="24" fill="#4338ca"/>
+  <rect x="20" y="18" width="56" height="62" rx="9" fill="#ffffff"/>
+  <rect x="38" y="12" width="20" height="10" rx="4" fill="#c7c8f5"/>
+  <rect x="28" y="33" width="11" height="11" rx="3" fill="#4338ca"/>
+  <path d="M30.6 38.6l2.3 2.3 4.1-4.6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="36.5" width="23" height="4" rx="2" fill="#4338ca"/>
+  <rect x="28" y="50" width="11" height="11" rx="3" fill="none" stroke="#a5a6ee" stroke-width="2"/>
+  <rect x="44" y="53.5" width="19" height="4" rx="2" fill="#c7c8f5"/>
+  <rect x="28" y="66" width="11" height="6" rx="3" fill="#e4e4fb"/>
+  <rect x="44" y="67" width="14" height="4" rx="2" fill="#e4e4fb"/>
+</svg>

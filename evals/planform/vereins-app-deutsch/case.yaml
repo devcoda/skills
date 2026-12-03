@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vereins-app-deutsch
+expected_outcome: |
+  Eine funktionierende, eigenständige HTML-Seite mit einem umfassenden deutschen Fragenkatalog
+  zur Tennisverein-App (Buchung, Kurse, SEPA-Beiträge, Rollen, Datenschutz, Betrieb), mit
+  Prioritäten, Optionen, begründeten Empfehlungen, Export/Import der Antworten.

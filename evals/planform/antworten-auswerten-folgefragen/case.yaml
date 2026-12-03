@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: antworten-auswerten-folgefragen
+expected_outcome: |
+  Die Antworten werden gegen den Katalog ausgewertet (Entscheidungen, offene blockierende
+  Fragen, Annahmen für bewusst offengelassene Fragen, erkannter Widerspruch), und der Katalog
+  wird um Folgefragen mit neuen IDs ergänzt, ohne bestehende IDs/Optionen zu ändern; die
+  HTML-Seite wird neu erzeugt und die Katalogversion erhöht.
+context:
+  scaffold_script: place-files.sh

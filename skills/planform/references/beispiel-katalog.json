@@ -1,0 +1,1923 @@
+{
+ "subtitle": "Discovery-Interview",
+ "lang": "de",
+ "schema": "planform/myprompt-space",
+ "catalogVersion": "2026-11-05.2",
+ "storageKey": "planform.myprompt-space.v1",
+ "answersPath": "docs/discovery/antworten.json",
+ "topics": [
+  {
+   "id": "ZG",
+   "title": "1. Zielgruppe, Probleme & Nutzungsszenarien"
+  },
+  {
+   "id": "NV",
+   "title": "2. Nutzenversprechen & Erfolgskriterien"
+  },
+  {
+   "id": "MVP",
+   "title": "3. MVP, Ausbaustufen & Ausschlüsse"
+  },
+  {
+   "id": "KT",
+   "title": "4. Konten, Teams & Berechtigungen"
+  },
+  {
+   "id": "AU",
+   "title": "5. Registrierung, Login, MFA, Wiederherstellung, Löschung"
+  },
+  {
+   "id": "TP",
+   "title": "6. Template-Typen, Variablen & Validierung"
+  },
+  {
+   "id": "KS",
+   "title": "7. Kategorien, Tags, Suche & Archivierung"
+  },
+  {
+   "id": "VE",
+   "title": "8. Versionen, Duplikate, Import & Export"
+  },
+  {
+   "id": "PV",
+   "title": "9. Anbieteranbindung, API-Keys & Modellwahl"
+  },
+  {
+   "id": "MF",
+   "title": "10. Modellfähigkeiten, Parameter & Kompatibilität"
+  },
+  {
+   "id": "UP",
+   "title": "11. Bild-Upload, Formate, Limits & Referenzbilder"
+  },
+  {
+   "id": "GN",
+   "title": "12. Generierungsablauf, Fortschritt & Abbruch"
+  },
+  {
+   "id": "ER",
+   "title": "13. Fehler, Wiederholungen, Rate Limits & Mehrkosten"
+  },
+  {
+   "id": "HI",
+   "title": "14. History, Reproduzierbarkeit & Download"
+  },
+  {
+   "id": "SP",
+   "title": "15. Speicherung, Aufbewahrung & Löschung"
+  },
+  {
+   "id": "DS",
+   "title": "16. Datenschutz, Datenweitergabe & Nutzungsrechte"
+  },
+  {
+   "id": "SI",
+   "title": "17. Schutz von API-Keys & Datentrennung"
+  },
+  {
+   "id": "UX",
+   "title": "18. Oberfläche, Navigation, Mobil & Barrierefreiheit"
+  },
+  {
+   "id": "KO",
+   "title": "19. Kosten, Limits & Monetarisierung"
+  },
+  {
+   "id": "OP",
+   "title": "20. Betrieb, Hosting, Monitoring & Backups"
+  },
+  {
+   "id": "QA",
+   "title": "21. Tests, Qualität & Abnahme"
+  },
+  {
+   "id": "DE",
+   "title": "22. Visuelles Design"
+  }
+ ],
+ "questions": [
+  {
+   "id": "ZG-01",
+   "prio": "b",
+   "q": "Wer sind die primären Nutzer von myprompt.space?",
+   "why": "Bestimmt Funktionsumfang, Sprache der Oberfläche, Support-Aufwand und Design.",
+   "type": "m",
+   "opts": [
+    "Einzelne Kreative / Prompt-Enthusiasten",
+    "Freelancer und kleine Agenturen (wiederkehrende Kundenlooks)",
+    "Entwickler / technische Power-User",
+    "Marketing- oder Content-Teams in Unternehmen"
+   ],
+   "rec": "ab",
+   "recWhy": "BYOK mit Einzelkonten passt zu Einzelpersonen und Freelancern; Unternehmens-Teams brächten Rollen, Rechnungen und Compliance-Aufwand."
+  },
+  {
+   "id": "ZG-02",
+   "prio": "b",
+   "q": "Welches konkrete Problem lösen Sie damit heute selbst oder bei anderen?",
+   "why": "Ohne klar benanntes Problem wird der MVP zur Feature-Sammlung.",
+   "type": "m",
+   "opts": [
+    "Prompts liegen verstreut (Notizen, Chats, Dateien)",
+    "Gleicher Bild-Look soll reproduzierbar auf viele Bilder angewendet werden",
+    "Wechsel zwischen mehreren KI-Anbietern ist umständlich",
+    "Ergebnisse und verwendete Einstellungen gehen verloren",
+    "Variationen eines Prompts sind mühsam (Variablen/Parameter)"
+   ]
+  },
+  {
+   "id": "ZG-03",
+   "prio": "b",
+   "q": "Welches Kernszenario muss am Tag 1 perfekt funktionieren?",
+   "why": "Der erste vertikale Durchstich richtet sich danach.",
+   "type": "s",
+   "opts": [
+    "Eigenes Foto hochladen, gespeichertes Template anwenden, bearbeitetes Bild erhalten",
+    "Text-zu-Bild mit wiederverwendbaren Templates",
+    "Reine Template-Bibliothek zum Sammeln und Wiederfinden",
+    "Videogenerierung aus Templates"
+   ],
+   "rec": "a",
+   "recWhy": "Entspricht Ihrem beschriebenen Bild-Workflow und deckt Upload, Anbieter, Ausführung und History ab."
+  },
+  {
+   "id": "NV-01",
+   "prio": "b",
+   "q": "Was ist der entscheidende Unterschied zur direkten Nutzung von fal.ai-Playground, Higgsfield-Oberfläche oder einer Notiz-App?",
+   "why": "Das Nutzenversprechen entscheidet, welche Funktionen unverzichtbar und welche Beiwerk sind.",
+   "type": "m",
+   "opts": [
+    "Wiederverwendbare Templates mit Variablen und festen Modelleinstellungen",
+    "Anbieterübergreifende History an einem Ort",
+    "Einheitliche Oberfläche für mehrere Anbieter",
+    "Teilen/Community von Templates"
+   ],
+   "rec": "ab",
+   "recWhy": "Der klare Mehrwert gegenüber Anbieter-Oberflächen ist Wiederverwendung plus zentrale, reproduzierbare History."
+  },
+  {
+   "id": "NV-02",
+   "prio": "m",
+   "q": "Woran messen Sie nach dem MVP, ob es ein Erfolg ist?",
+   "why": "Messbare Kriterien sind Grundlage der Abnahme und der Priorisierung.",
+   "type": "m",
+   "opts": [
+    "Ich selbst nutze es regelmäßig (z. B. wöchentlich)",
+    "N aktive Nutzer nach M Monaten (bitte Zahlen im Freitext)",
+    "Ablauf Upload → Ergebnis in unter N Minuten ohne manuelle Hilfe",
+    "Erste zahlende Kunden"
+   ],
+   "rec": "ac",
+   "recWhy": "Früh messbar, ohne Marketingaufwand."
+  },
+  {
+   "id": "MVP-01",
+   "prio": "b",
+   "q": "Welcher vertikale Ablauf muss im MVP Ende-zu-Ende funktionieren?",
+   "why": "Legt den ersten Umsetzungsschritt fest (Anmeldung → Anbieter → Template → Bild → Ergebnis → History).",
+   "type": "s",
+   "opts": [
+    "Bildbearbeitung mit Template (Upload → Ergebnis → History)",
+    "Wie a, zusätzlich Text-zu-Bild",
+    "Wie b, zusätzlich Video",
+    "Nur Prompt-Verwaltung ohne Generierung"
+   ],
+   "rec": "a",
+   "recWhy": "Kleinster Ablauf, der alle Architekturschichten (Auth, Keys, Speicher, Jobs) beweist.",
+   "deps": [
+    "ZG-03"
+   ]
+  },
+  {
+   "id": "MVP-02",
+   "prio": "b",
+   "q": "Welche Template-Typen gehören in den MVP?",
+   "why": "Jeder Typ bringt eigene Felder, Modelle und Vorschau-Logik mit.",
+   "type": "m",
+   "opts": [
+    "Text-Prompts (verwalten und kopieren)",
+    "Bildbearbeitung (Bild + Prompt)",
+    "Text-zu-Bild",
+    "Video"
+   ],
+   "rec": "abc",
+   "recWhy": "Text ist trivial, Text-zu-Bild nutzt dieselbe Anbieterschicht wie Bildbearbeitung; Video braucht lange Laufzeiten und größere Dateien.",
+   "deps": [
+    "MVP-01"
+   ]
+  },
+  {
+   "id": "MVP-03",
+   "prio": "b",
+   "q": "Welche Anbieter sollen im MVP angebunden sein?",
+   "why": "Jeder Anbieter ist eigener Integrations- und Testaufwand. Higgsfield-API-Verfügbarkeit ist noch ungeprüft.",
+   "type": "s",
+   "opts": [
+    "Nur fal.ai",
+    "fal.ai und Higgsfield",
+    "fal.ai, Higgsfield und weitere"
+   ],
+   "rec": "a",
+   "recWhy": "Erst mit einem Anbieter die Abstraktion beweisen; Higgsfield nachziehen, sobald API und Bearbeitungs-Workflow verifiziert sind.",
+   "deps": [
+    "PV-01",
+    "PV-02"
+   ]
+  },
+  {
+   "id": "MVP-04",
+   "prio": "b",
+   "q": "Was ist für den MVP ausdrücklich ausgeschlossen?",
+   "why": "Explizite Nicht-Ziele schützen vor Scope-Creep.",
+   "type": "m",
+   "opts": [
+    "Teams / gemeinsame Workspaces",
+    "Bezahlung, Abos, Credits",
+    "Öffentliche Community-Bibliothek / Marktplatz",
+    "Videogenerierung",
+    "Native Mobile-Apps",
+    "Batch-Verarbeitung vieler Bilder",
+    "Chat mit Textmodellen"
+   ],
+   "rec": "abcdef",
+   "recWhy": "Alles hier ist ein eigenes Produktthema; die Architektur soll es später erlauben, nicht jetzt."
+  },
+  {
+   "id": "MVP-05",
+   "prio": "m",
+   "q": "Wie viel Entwicklungszeit steht realistisch zur Verfügung?",
+   "why": "Bestimmt, wie klein der MVP geschnitten werden muss.",
+   "type": "s",
+   "opts": [
+    "Nebenprojekt, unter 10 Std./Woche",
+    "Etwa 20 Std./Woche",
+    "Vollzeit"
+   ]
+  },
+  {
+   "id": "KT-01",
+   "prio": "b",
+   "q": "Einzelkonten oder Teams im MVP?",
+   "why": "Wirkt sich auf Datenmodell, Berechtigungen und Abrechnung aus.",
+   "type": "s",
+   "opts": [
+    "Nur Einzelkonten",
+    "Einzelkonten, Datenmodell aber für spätere Workspaces vorbereitet",
+    "Teams/Workspaces von Anfang an"
+   ],
+   "rec": "a",
+   "recWhy": "Teams verdoppeln Berechtigungsfragen; eine spätere Migration von owner_id zu workspace_id ist machbar.",
+   "deps": [
+    "MVP-04"
+   ]
+  },
+  {
+   "id": "KT-02",
+   "prio": "m",
+   "q": "Dürfen Nutzer Templates teilen?",
+   "why": "Teilen erfordert Sichtbarkeitsmodell, Moderation und Datenschutzregeln.",
+   "type": "m",
+   "opts": [
+    "Nein, alles privat",
+    "Per Link (nur lesen)",
+    "In einer öffentlichen Bibliothek",
+    "Nur Dateiexport zur manuellen Weitergabe"
+   ],
+   "rec": "ad",
+   "recWhy": "Privat plus Export/Import gibt Weitergabe ohne Moderationspflicht.",
+   "deps": [
+    "KT-01",
+    "VE-04"
+   ]
+  },
+  {
+   "id": "KT-03",
+   "prio": "b",
+   "q": "Wer darf sich registrieren?",
+   "why": "Ein offener Zugang verursacht Speicher-, Missbrauchs- und Rechtsrisiken.",
+   "type": "s",
+   "opts": [
+    "Jeder (offene Registrierung)",
+    "Nur mit Einladungscode / Allowlist",
+    "Warteliste mit manueller Freigabe"
+   ],
+   "rec": "b",
+   "recWhy": "Begrenzt Speicherkosten und Missbrauch in der frühen Phase.",
+   "deps": [
+    "DS-01",
+    "KO-01"
+   ]
+  },
+  {
+   "id": "AU-01",
+   "prio": "b",
+   "q": "Welche Anmeldemethoden werden angeboten?",
+   "why": "Bestimmt Better-Auth-Plugins und Umfang der Wiederherstellung.",
+   "type": "m",
+   "opts": [
+    "E-Mail und Passwort",
+    "Magic Link / E-Mail-Code",
+    "Social Login (Google, GitHub)",
+    "Passkeys"
+   ],
+   "rec": "a",
+   "recWhy": "Einfachster Einstieg; weitere Methoden sind später als Plugin ergänzbar (Unterstützung vor Planung gegen Better-Auth-Doku prüfen)."
+  },
+  {
+   "id": "AU-02",
+   "prio": "b",
+   "q": "Ist MFA verpflichtend?",
+   "why": "Die gespeicherten Anbieter-Keys verursachen bei Missbrauch echte Kosten.",
+   "type": "s",
+   "opts": [
+    "Verpflichtend für alle ab Registrierung",
+    "Optional",
+    "Optional, aber verpflichtend, bevor ein API-Key gespeichert werden kann"
+   ],
+   "rec": "c",
+   "recWhy": "Schützt genau das sensible Element, ohne Registrierung unnötig zu erschweren.",
+   "deps": [
+    "AU-03",
+    "SI-02"
+   ]
+  },
+  {
+   "id": "AU-03",
+   "prio": "b",
+   "q": "Welche MFA-Verfahren sollen unterstützt werden?",
+   "why": "Besonders relevant für Enrollment und Recovery.",
+   "type": "m",
+   "opts": [
+    "TOTP (Authenticator-App)",
+    "Passkey / WebAuthn",
+    "Backup-Codes",
+    "E-Mail- oder SMS-Code"
+   ],
+   "rec": "ac",
+   "recWhy": "TOTP plus Backup-Codes ist robust und kostenlos; SMS verursacht Kosten und ist schwächer.",
+   "deps": [
+    "AU-02"
+   ]
+  },
+  {
+   "id": "AU-04",
+   "prio": "b",
+   "q": "E-Mail-Verifizierung und Passwort-Reset: Wie streng?",
+   "why": "Setzt einen funktionierenden E-Mail-Versand voraus.",
+   "type": "s",
+   "opts": [
+    "Verifizierung Pflicht, Reset per E-Mail",
+    "Verifizierung optional",
+    "Keine E-Mail-Prozesse (nur Einladung, Admin setzt zurück)"
+   ],
+   "rec": "a",
+   "recWhy": "Standard für Konten mit Kostenrisiko.",
+   "deps": [
+    "OP-05"
+   ]
+  },
+  {
+   "id": "AU-05",
+   "prio": "m",
+   "q": "Was passiert, wenn jemand sein MFA-Gerät verliert?",
+   "why": "Recovery ist der häufigste Konto-Streitfall und kann MFA aushebeln.",
+   "type": "s",
+   "opts": [
+    "Nur Backup-Codes (sonst Konto verloren)",
+    "Manuelle Hilfe durch Betreiber nach Identitätsprüfung",
+    "Selbst-Reset per E-Mail (schwächt MFA)"
+   ],
+   "rec": "a",
+   "recWhy": "Für den MVP am sichersten und ohne Supportaufwand; Hinweis bei Aktivierung nötig.",
+   "deps": [
+    "AU-03"
+   ]
+  },
+  {
+   "id": "AU-06",
+   "prio": "m",
+   "q": "Wie läuft die Kontolöschung ab?",
+   "why": "DSGVO-Löschpflicht, gespeicherte Bilder und Backups.",
+   "type": "s",
+   "opts": [
+    "Sofort und endgültig inklusive aller Dateien",
+    "30 Tage Karenzzeit, dann endgültig",
+    "Wie b, mit Datenexport-Angebot vorher"
+   ],
+   "rec": "c",
+   "recWhy": "Schützt vor versehentlichem Verlust und erfüllt Datenportabilität.",
+   "deps": [
+    "VE-04",
+    "SP-04"
+   ]
+  },
+  {
+   "id": "TP-01",
+   "prio": "b",
+   "q": "Wie ist ein Template aufgebaut?",
+   "why": "Struktur bestimmt Editor, Datenmodell und Kompatibilität mit Modellen.",
+   "type": "s",
+   "opts": [
+    "Ein Textfeld mit Variablen",
+    "Mehrere Felder (Hauptprompt, Negativ-Prompt, Systemanweisung)",
+    "Typabhängige Felder je Template-Typ (Text/Bild/Video)"
+   ],
+   "rec": "c",
+   "recWhy": "Bild- und Videomodelle haben unterschiedliche Eingaben; ein generisches Textfeld reicht nicht."
+  },
+  {
+   "id": "TP-02",
+   "prio": "b",
+   "q": "Welche Variablentypen sind nötig?",
+   "why": "Jeder Typ braucht Eingabe-Widget, Validierung und Speicherung.",
+   "type": "m",
+   "opts": [
+    "Kurztext",
+    "Langtext",
+    "Zahl",
+    "Auswahlliste",
+    "Ja/Nein",
+    "Bild (Referenzbild)"
+   ],
+   "rec": "abcdf",
+   "recWhy": "Deckt typische Prompts ab; Bild-Variablen gehören zum Kernworkflow. (Syntax {{name}} – von Claude als reversible Detailentscheidung angenommen.)",
+   "deps": [
+    "TP-04"
+   ]
+  },
+  {
+   "id": "TP-03",
+   "prio": "m",
+   "q": "Welche Regeln sollen Variablen validieren können?",
+   "why": "Gute Validierung verhindert unnötige, kostenpflichtige Fehlläufe.",
+   "type": "m",
+   "opts": [
+    "Pflichtfeld",
+    "Standardwert",
+    "Min/Max-Länge bzw. Wertebereich",
+    "Regulärer Ausdruck",
+    "Beschreibung/Hilfetext"
+   ],
+   "rec": "abce",
+   "recWhy": "Regex ist für den MVP selten nötig."
+  },
+  {
+   "id": "TP-04",
+   "prio": "b",
+   "q": "Wie werden Referenzbilder im Template abgebildet?",
+   "why": "Modelle unterscheiden sich stark in Anzahl und Rolle der Eingabebilder.",
+   "type": "s",
+   "opts": [
+    "Immer genau ein Eingabebild",
+    "Benannte Bild-Slots (z. B. „Person“, „Stil“), 0–n pro Template",
+    "Beliebig viele unbenannte Bilder"
+   ],
+   "rec": "b",
+   "recWhy": "Slots lassen sich auf Modell-Eingaben abbilden und machen Fähigkeitsprüfung möglich.",
+   "deps": [
+    "UP-03",
+    "MF-02"
+   ]
+  },
+  {
+   "id": "TP-05",
+   "prio": "b",
+   "q": "Wo wird das Modell festgelegt?",
+   "why": "Sie wollen Anbieter und Modell beim Template wählen – das beeinflusst Wiederverwendung.",
+   "type": "s",
+   "opts": [
+    "Fest im Template",
+    "Erst beim Ausführen",
+    "Im Template als Standard, beim Ausführen überschreibbar (mit Kompatibilitätsprüfung)"
+   ],
+   "rec": "c",
+   "recWhy": "Passt zu Ihrer Vorgabe und bleibt flexibel.",
+   "deps": [
+    "MF-02"
+   ]
+  },
+  {
+   "id": "KS-01",
+   "prio": "m",
+   "q": "Wie werden Templates organisiert?",
+   "why": "Beeinflusst Navigation und Datenmodell.",
+   "type": "s",
+   "opts": [
+    "Flache Kategorien",
+    "Verschachtelte Ordner",
+    "Nur Tags",
+    "Kategorie plus Tags"
+   ],
+   "rec": "d",
+   "recWhy": "Kategorie für Grundordnung, Tags für Querschnitt."
+  },
+  {
+   "id": "KS-02",
+   "prio": "m",
+   "q": "Was soll Suche und Schnellzugriff können?",
+   "why": "Postgres-Volltextsuche genügt oft; semantische Suche wäre zusätzliche Infrastruktur.",
+   "type": "m",
+   "opts": [
+    "Titel/Beschreibung",
+    "Volltext im Prompt",
+    "Filter nach Typ/Modell/Tag",
+    "Favoriten und zuletzt benutzt",
+    "Semantische Suche (Embeddings)"
+   ],
+   "rec": "abcd",
+   "recWhy": "Alles mit Postgres lösbar, ohne neue Dienste."
+  },
+  {
+   "id": "KS-03",
+   "prio": "m",
+   "q": "Archivieren, löschen oder beides?",
+   "why": "Interagiert mit History-Snapshots und Papierkorb.",
+   "type": "s",
+   "opts": [
+    "Nur endgültiges Löschen",
+    "Archivieren plus Löschen mit Papierkorb (30 Tage)",
+    "Nur Archivieren"
+   ],
+   "rec": "b",
+   "recWhy": "Schutz vor Versehen; History bleibt dank Snapshot unabhängig.",
+   "deps": [
+    "VE-02"
+   ]
+  },
+  {
+   "id": "VE-01",
+   "prio": "m",
+   "q": "Werden Template-Versionen gespeichert?",
+   "why": "Eine echte Versionsliste ist zusätzlicher Aufwand und Speicher.",
+   "type": "s",
+   "opts": [
+    "Keine Versionen",
+    "Automatisch bei jeder Speicherung, wiederherstellbar",
+    "Nur manuelle Meilensteine"
+   ],
+   "rec": "a",
+   "recWhy": "Reproduzierbarkeit entsteht bereits über den Snapshot im Lauf (VE-02); eine Versionsliste kann später kommen.",
+   "deps": [
+    "VE-02"
+   ]
+  },
+  {
+   "id": "VE-02",
+   "prio": "b",
+   "q": "Wie wird ein Lauf an das Template gekoppelt?",
+   "why": "Entscheidet über Reproduzierbarkeit und was beim Löschen passiert.",
+   "type": "s",
+   "opts": [
+    "Lauf speichert unveränderlichen Snapshot (Prompt, Variablen, Modell, Parameter)",
+    "Lauf verweist nur auf eine Template-Version",
+    "Beides"
+   ],
+   "rec": "a",
+   "recWhy": "Unabhängig von späteren Änderungen und Löschungen; einfach.",
+   "deps": [
+    "VE-01"
+   ]
+  },
+  {
+   "id": "VE-03",
+   "prio": "m",
+   "q": "Import und Duplizieren: Was brauchen Sie?",
+   "why": "Import benötigt Format und Validierung.",
+   "type": "m",
+   "opts": [
+    "Template duplizieren",
+    "Import aus JSON (eigenes Format)",
+    "Import aus Markdown/CSV",
+    "Import aus Fremdplattformen"
+   ],
+   "rec": "ab",
+   "recWhy": "Duplizieren und JSON-Import sind klein; Fremdformate nur bei konkretem Bedarf."
+  },
+  {
+   "id": "VE-04",
+   "prio": "m",
+   "q": "Welche Exporte werden benötigt?",
+   "why": "Datenportabilität (DSGVO Art. 20) und Backup durch den Nutzer.",
+   "type": "m",
+   "opts": [
+    "Einzelnes Template als JSON",
+    "Alle Templates als JSON",
+    "Lesbare Markdown-Ansicht",
+    "History inklusive Bilder als ZIP"
+   ],
+   "rec": "abc",
+   "recWhy": "ZIP-Export großer Mediensammlungen ist aufwendig; später."
+  },
+  {
+   "id": "PV-01",
+   "prio": "b",
+   "q": "Welche fal.ai-Funktionen sollen unterstützt werden?",
+   "why": "Muss gegen die offizielle fal-Dokumentation verifiziert werden.",
+   "type": "m",
+   "opts": [
+    "Bildbearbeitung (Edit-Modelle)",
+    "Text-zu-Bild",
+    "Bild-zu-Video / Text-zu-Video",
+    "Datei-Upload über fal-Speicher"
+   ],
+   "rec": "ab",
+   "recWhy": "Passt zum MVP-Ablauf. Konkrete Modelle und Parameter folgen aus der technischen Verifikation.",
+   "deps": [
+    "MVP-02"
+   ]
+  },
+  {
+   "id": "PV-02",
+   "prio": "m",
+   "q": "Haben Sie bereits API-Zugang und Doku zu Higgsfield?",
+   "why": "Ich nehme keine öffentliche, stabile API an, solange es nicht belegt ist.",
+   "type": "s",
+   "opts": [
+    "Ja, offizielle API und Key vorhanden",
+    "Nein/unklar – bitte recherchieren",
+    "Nein – Higgsfield streichen"
+   ],
+   "rec": "b",
+   "recWhy": "Als offener Integrationspunkt behandeln, bis Authentifizierung, Bildbearbeitung und Bedingungen belegt sind.",
+   "deps": [
+    "MVP-03"
+   ]
+  },
+  {
+   "id": "PV-03",
+   "prio": "m",
+   "q": "Sollen Text-Templates im MVP auch ausgeführt werden (LLM)?",
+   "why": "Textmodelle sind eine andere Modellfamilie mit eigenen Parametern und Streaming.",
+   "type": "s",
+   "opts": [
+    "Nein, nur verwalten und kopieren",
+    "Ja, über einen LLM-Anbieter"
+   ],
+   "rec": "a",
+   "recWhy": "Hält den MVP auf Bild-Workflow fokussiert.",
+   "deps": [
+    "MVP-02"
+   ]
+  },
+  {
+   "id": "PV-04",
+   "prio": "b",
+   "q": "Wie wird ein API-Key geprüft?",
+   "why": "Prüfungen dürfen keine Kosten erzeugen.",
+   "type": "m",
+   "opts": [
+    "Beim Speichern (nur kostenloser Aufruf, falls vorhanden)",
+    "Manueller „Verbindung testen“-Button",
+    "Regelmäßige Hintergrundprüfung",
+    "Erst beim ersten echten Lauf"
+   ],
+   "rec": "ab",
+   "recWhy": "Kein kostenpflichtiger Testlauf; falls kein kostenfreier Check existiert, erst beim ersten Lauf.",
+   "deps": [
+    "SI-01"
+   ]
+  },
+  {
+   "id": "PV-05",
+   "prio": "b",
+   "q": "Wie entsteht der Modellkatalog?",
+   "why": "Anbieter-Schemas ändern sich; der Katalog bestimmt Qualität der Parameter-UI.",
+   "type": "s",
+   "opts": [
+    "Von Ihnen kuratierte Liste mit Fähigkeitsbeschreibung",
+    "Dynamisch aus der Anbieter-API",
+    "Kuratiert plus eigene Modell-ID des Nutzers"
+   ],
+   "rec": "a",
+   "recWhy": "Wenige geprüfte Modelle statt unbekannter Schemas; Erweiterung später.",
+   "deps": [
+    "MF-01"
+   ]
+  },
+  {
+   "id": "MF-01",
+   "prio": "b",
+   "q": "Wie werden Modellparameter in der Oberfläche definiert?",
+   "why": "Handgepflegt ist sicher, automatisch skaliert besser, ist aber fragiler.",
+   "type": "s",
+   "opts": [
+    "Handkuratiert je Modell (JSON-Schema/Zod)",
+    "Automatisch aus Anbieter-Schema",
+    "Hybrid"
+   ],
+   "rec": "a",
+   "recWhy": "Wenige Modelle im MVP; Validierung und UI-Texte sind kontrollierbar.",
+   "deps": [
+    "PV-05"
+   ]
+  },
+  {
+   "id": "MF-02",
+   "prio": "b",
+   "q": "Wie wird die Kompatibilität Template ↔ Modell bestimmt?",
+   "why": "Verhindert Fehlläufe, wenn z. B. ein Modell nur ein Referenzbild kann.",
+   "type": "s",
+   "opts": [
+    "Template an genau ein Modell gebunden",
+    "Template deklariert Fähigkeiten (z. B. image-edit, 2 Referenzbilder)",
+    "Modell-Standard plus Fähigkeitsprüfung"
+   ],
+   "rec": "c",
+   "recWhy": "Entspricht TP-05 und bleibt erweiterbar.",
+   "deps": [
+    "TP-04",
+    "TP-05"
+   ]
+  },
+  {
+   "id": "MF-03",
+   "prio": "m",
+   "q": "Wie streng werden Parameter vor dem Start validiert?",
+   "why": "Fehlläufe kosten Geld und Zeit.",
+   "type": "s",
+   "opts": [
+    "Strikt gegen Modell-Schema vor jedem Lauf",
+    "Locker, Anbieter meldet Fehler"
+   ],
+   "rec": "a",
+   "recWhy": "Verhindert vermeidbare Kosten.",
+   "deps": [
+    "MF-01"
+   ]
+  },
+  {
+   "id": "UP-01",
+   "prio": "b",
+   "q": "Welche Bildformate sollen akzeptiert werden?",
+   "why": "iPhone-Fotos kommen oft als HEIC; Konvertierung kostet Rechenzeit.",
+   "type": "m",
+   "opts": [
+    "JPEG",
+    "PNG",
+    "WebP",
+    "HEIC/HEIF",
+    "AVIF"
+   ],
+   "rec": "abc",
+   "recWhy": "Standardformate; HEIC bei Bedarf serverseitig konvertieren."
+  },
+  {
+   "id": "UP-02",
+   "prio": "b",
+   "q": "Welche Größenlimits gelten?",
+   "why": "Hosting-Limits für Request-Bodies und Speicherkosten.",
+   "type": "s",
+   "opts": [
+    "Bis 10 MB",
+    "Bis 25 MB",
+    "Modellabhängig, mit automatischer Verkleinerung"
+   ],
+   "rec": "a",
+   "recWhy": "Genügt für die meisten Fotos; Wert hängt vom Hosting ab.",
+   "deps": [
+    "OP-01"
+   ]
+  },
+  {
+   "id": "UP-03",
+   "prio": "b",
+   "q": "Wie viele Referenzbilder pro Lauf?",
+   "why": "Hängt von den Modellen ab (siehe Fähigkeiten).",
+   "type": "s",
+   "opts": [
+    "1",
+    "Bis 3",
+    "Bis 5 oder mehr (modellabhängig)"
+   ],
+   "rec": "b",
+   "recWhy": "Deckt gängige Multi-Referenz-Modelle ab.",
+   "deps": [
+    "TP-04",
+    "MF-02"
+   ]
+  },
+  {
+   "id": "UP-04",
+   "prio": "m",
+   "q": "Welche Verarbeitung beim Upload?",
+   "why": "Datenschutz, Kosten und Sicherheit.",
+   "type": "m",
+   "opts": [
+    "EXIF/GPS entfernen",
+    "Automatisch drehen",
+    "Verkleinern",
+    "Virenscan",
+    "Inhaltsprüfung (z. B. NSFW)"
+   ],
+   "rec": "abc",
+   "recWhy": "Virenscan/Inhaltsprüfung sind eigene Dienste; später oder über Anbieter-Filter."
+  },
+  {
+   "id": "UP-05",
+   "prio": "b",
+   "q": "Wie gelangt das Bild zum Anbieter?",
+   "why": "Beeinflusst Datenschutz und Zuverlässigkeit.",
+   "type": "s",
+   "opts": [
+    "Kurzlebige signierte URL unseres Speichers",
+    "Upload in den Anbieter-Speicher",
+    "Base64 im Request"
+   ],
+   "rec": "a",
+   "recWhy": "Kein zweiter Upload; setzt öffentlich erreichbaren Speicher voraus. Mit Anbieter-Doku verifizieren.",
+   "deps": [
+    "SP-01"
+   ]
+  },
+  {
+   "id": "GN-01",
+   "prio": "b",
+   "q": "Wie läuft ein Lauf ab?",
+   "why": "Videos und lange Bildläufe überschreiten Request-Timeouts.",
+   "type": "s",
+   "opts": [
+    "Synchron warten",
+    "Asynchron: Auftrag anlegen, Status abfragen",
+    "Asynchron mit Live-Updates und Anbieter-Webhook"
+   ],
+   "rec": "b",
+   "recWhy": "Robust bei Neuladen; Webhooks nur, wenn öffentlich erreichbar.",
+   "deps": [
+    "GN-06",
+    "OP-01"
+   ]
+  },
+  {
+   "id": "GN-02",
+   "prio": "m",
+   "q": "Welche Fortschrittsanzeige?",
+   "why": "Hängt davon ab, was der Anbieter meldet.",
+   "type": "m",
+   "opts": [
+    "Status (wartend/läuft/fertig/fehlgeschlagen)",
+    "Prozentbalken, falls vom Anbieter geliefert",
+    "Position in Warteschlange",
+    "Benachrichtigung bei Fertigstellung"
+   ],
+   "rec": "a",
+   "recWhy": "Nur zeigen, was belegbar ist."
+  },
+  {
+   "id": "GN-03",
+   "prio": "m",
+   "q": "Soll ein laufender Auftrag abgebrochen werden können?",
+   "why": "Anbieter-Läufe lassen sich nicht immer stoppen; Kosten können trotzdem anfallen.",
+   "type": "s",
+   "opts": [
+    "Kein Abbruch",
+    "Nur lokal ausblenden (Anbieter läuft weiter)",
+    "Abbruch über Anbieter-API, falls verifiziert"
+   ],
+   "rec": "c",
+   "recWhy": "Ehrliche Rückmeldung zu Kosten.",
+   "deps": [
+    "GN-01"
+   ]
+  },
+  {
+   "id": "GN-04",
+   "prio": "m",
+   "q": "Wie viele gleichzeitige Läufe pro Nutzer?",
+   "why": "Begrenzt Kosten und Last.",
+   "type": "s",
+   "opts": [
+    "Einer",
+    "Bis zu 3",
+    "Unbegrenzt bis Anbieterlimit"
+   ],
+   "rec": "b",
+   "recWhy": "Brauchbar ohne Kostenrisiko."
+  },
+  {
+   "id": "GN-05",
+   "prio": "m",
+   "q": "Soll vor einem Lauf eine Kostenhinweis erscheinen?",
+   "why": "Kosten entstehen beim Anbieter; Preise nicht ungeprüft anzeigen.",
+   "type": "s",
+   "opts": [
+    "Kein Hinweis",
+    "Hinweis beim ersten Lauf je Anbieter",
+    "Schätzung vor jedem Lauf (nur bei verlässlichen Preisdaten)"
+   ],
+   "rec": "b",
+   "recWhy": "Transparent ohne erfundene Preise."
+  },
+  {
+   "id": "GN-06",
+   "prio": "b",
+   "q": "Wie wird Hintergrundverarbeitung umgesetzt?",
+   "why": "Zusätzliche Infrastruktur (Worker, Queue) nur bei Notwendigkeit.",
+   "type": "s",
+   "opts": [
+    "Im Next.js-Server mit DB als Quelle der Wahrheit (Statusabfrage/Webhook)",
+    "Postgres-basierte Queue mit separatem Worker",
+    "Externe Queue (Redis, Inngest, Trigger.dev)"
+   ],
+   "rec": "a",
+   "recWhy": "Wenn der Anbieter eigene Warteschlange und Status-API liefert, genügt Submit + Status + Webhook; Worker erst bei Bedarf.",
+   "deps": [
+    "GN-01",
+    "OP-01"
+   ]
+  },
+  {
+   "id": "ER-01",
+   "prio": "b",
+   "q": "Wiederholungen bei Fehlern?",
+   "why": "Automatische Wiederholung kann Doppelkosten erzeugen.",
+   "type": "s",
+   "opts": [
+    "Absenden nie automatisch, Statusabfragen mit Backoff",
+    "Alles automatisch",
+    "Nichts automatisch"
+   ],
+   "rec": "a",
+   "recWhy": "Verhindert unbeabsichtigte Mehrkosten.",
+   "deps": [
+    "ER-02"
+   ]
+  },
+  {
+   "id": "ER-02",
+   "prio": "b",
+   "q": "Welcher Schutz gegen doppelte Aufträge?",
+   "why": "Doppelklick, Neuladen oder Webhook-Duplikate.",
+   "type": "m",
+   "opts": [
+    "Button sperren",
+    "Idempotenz-Schlüssel je Absendevorgang",
+    "Eindeutigkeit in der Datenbank",
+    "Warnung bei identischem Auftrag in kurzer Zeit"
+   ],
+   "rec": "abcd",
+   "recWhy": "Mehrere Schichten, da Fehler Geld kosten.",
+   "deps": [
+    "ER-01"
+   ]
+  },
+  {
+   "id": "ER-03",
+   "prio": "m",
+   "q": "Wie mit Rate Limits umgehen?",
+   "why": "Anbieter liefern 429-Antworten.",
+   "type": "m",
+   "opts": [
+    "Meldung plus Backoff",
+    "Eigene Limits pro Nutzer",
+    "Globale Drosselung"
+   ],
+   "rec": "ab",
+   "recWhy": "Reicht für MVP."
+  },
+  {
+   "id": "ER-04",
+   "prio": "m",
+   "q": "Wie werden Fehler dargestellt?",
+   "why": "Gründe wie Policy-Ablehnung, leeres Guthaben, ungültiger Key sind verschieden.",
+   "type": "s",
+   "opts": [
+    "Rohmeldung des Anbieters",
+    "Verständliche Meldung, Details einklappbar"
+   ],
+   "rec": "b",
+   "recWhy": "Für Nutzer lesbar, ohne Informationen zu verlieren."
+  },
+  {
+   "id": "HI-01",
+   "prio": "b",
+   "q": "Was speichert ein History-Eintrag?",
+   "why": "Bestimmt Reproduzierbarkeit und Speicherbedarf.",
+   "type": "m",
+   "opts": [
+    "Eingabebild(er)",
+    "Ergebnis(se)",
+    "Gerenderten Prompt",
+    "Variablenwerte",
+    "Anbieter, Modell, Parameter",
+    "Seed (falls vorhanden)",
+    "Status, Dauer, Fehler",
+    "Anbieter-Request-ID",
+    "Kosten (falls bekannt)"
+   ],
+   "rec": "abcdefgh",
+   "recWhy": "Alles außer Kosten ist sicher erfassbar.",
+   "deps": [
+    "VE-02"
+   ]
+  },
+  {
+   "id": "HI-02",
+   "prio": "m",
+   "q": "Welche Aktionen auf einem Eintrag?",
+   "why": "Bestimmt UI und Datenfluss.",
+   "type": "m",
+   "opts": [
+    "Erneut ausführen",
+    "Einstellungen als neues Template übernehmen",
+    "Ergebnis als neues Eingabebild nutzen",
+    "Vorher/Nachher-Vergleich",
+    "Favorisieren",
+    "Löschen"
+   ],
+   "rec": "abcf",
+   "recWhy": "Kern der Wiederverwendung."
+  },
+  {
+   "id": "HI-03",
+   "prio": "m",
+   "q": "Welche Erwartung an Reproduzierbarkeit?",
+   "why": "Generative Ergebnisse sind nicht garantiert identisch.",
+   "type": "s",
+   "opts": [
+    "Gleiche Einstellungen erneut ausführen genügt",
+    "Seed speichern und nutzen, wo unterstützt",
+    "Strikte Reproduzierbarkeit versprechen"
+   ],
+   "rec": "b",
+   "recWhy": "Ehrlich und nützlich; c ist nicht zuverlässig machbar.",
+   "deps": [
+    "HI-01"
+   ]
+  },
+  {
+   "id": "HI-04",
+   "prio": "l",
+   "q": "Download-Optionen?",
+   "why": "Format und Metadaten.",
+   "type": "m",
+   "opts": [
+    "Originalformat",
+    "Konvertierung (PNG/JPEG/WebP)",
+    "Mehrere als ZIP",
+    "Prompt als Metadaten einbetten"
+   ],
+   "rec": "a",
+   "recWhy": "Minimal; Rest später."
+  },
+  {
+   "id": "SP-01",
+   "prio": "b",
+   "q": "Wo werden Bilder gespeichert?",
+   "why": "Offen; hängt mit Hosting und Kosten zusammen.",
+   "type": "s",
+   "opts": [
+    "S3-kompatibler Objektspeicher (z. B. Cloudflare R2, Hetzner, MinIO)",
+    "Vercel Blob",
+    "Lokales Docker-Volume"
+   ],
+   "rec": "a",
+   "recWhy": "Portabel, Docker-passend, skalierbar; lokales Volume für Entwicklung.",
+   "deps": [
+    "OP-01"
+   ]
+  },
+  {
+   "id": "SP-02",
+   "prio": "b",
+   "q": "Ergebnisse dauerhaft kopieren oder nur Anbieter-URL speichern?",
+   "why": "Anbieter-URLs können ablaufen (zu verifizieren).",
+   "type": "s",
+   "opts": [
+    "Sofort in eigenen Speicher kopieren",
+    "Nur URL speichern"
+   ],
+   "rec": "a",
+   "recWhy": "Sonst verschwindet die History."
+  },
+  {
+   "id": "SP-03",
+   "prio": "m",
+   "q": "Aufbewahrung und Speicherlimit?",
+   "why": "Speicherkosten wachsen mit den Nutzern.",
+   "type": "s",
+   "opts": [
+    "Unbegrenzt bis zur Löschung",
+    "Quota pro Nutzer (z. B. 2 GB)",
+    "Automatische Löschung nach N Tagen"
+   ],
+   "rec": "b",
+   "recWhy": "Planbare Kosten.",
+   "deps": [
+    "KO-03"
+   ]
+  },
+  {
+   "id": "SP-04",
+   "prio": "m",
+   "q": "Wie funktioniert Löschen?",
+   "why": "Backups verzögern echtes Entfernen.",
+   "type": "m",
+   "opts": [
+    "Eintrag löschen entfernt Metadaten und Dateien",
+    "Dateien löschen, Metadaten bleiben",
+    "Kontolöschung entfernt alles",
+    "Aufbewahrungsfrist der Backups dokumentieren"
+   ],
+   "rec": "acd",
+   "recWhy": "Konsequent und transparent.",
+   "deps": [
+    "AU-06",
+    "OP-04"
+   ]
+  },
+  {
+   "id": "SP-05",
+   "prio": "b",
+   "q": "Wie wird der Dateizugriff geschützt?",
+   "why": "Private Bilder dürfen nicht erratbar sein.",
+   "type": "s",
+   "opts": [
+    "Privater Speicher mit kurzlebigen signierten URLs",
+    "Auslieferung über App mit Berechtigungsprüfung",
+    "Öffentliche, schwer erratbare URLs"
+   ],
+   "rec": "a",
+   "recWhy": "Standard und skalierbar."
+  },
+  {
+   "id": "DS-01",
+   "prio": "b",
+   "q": "Für welchen Rechtsraum betreiben Sie das Portal?",
+   "why": "DSGVO, Impressum, Auftragsverarbeitung, Hosting-Region.",
+   "type": "s",
+   "opts": [
+    "EU/Deutschland (DSGVO, Impressum)",
+    "Nur privater Test, nicht öffentlich",
+    "Weltweit"
+   ],
+   "rec": "a",
+   "recWhy": "Realistisch; erfordert Datenschutzerklärung."
+  },
+  {
+   "id": "DS-02",
+   "prio": "b",
+   "q": "Wie werden Nutzer über Datenweitergabe an Anbieter informiert?",
+   "why": "Bilder und Prompts gehen an Drittanbieter.",
+   "type": "s",
+   "opts": [
+    "Zustimmung beim Verbinden jedes Anbieters",
+    "Hinweis in der Datenschutzerklärung",
+    "Hinweis bei jedem Upload"
+   ],
+   "rec": "a",
+   "recWhy": "Klare Einwilligung.",
+   "deps": [
+    "DS-01"
+   ]
+  },
+  {
+   "id": "DS-03",
+   "prio": "m",
+   "q": "Welche Regeln zu Rechten an Uploads und Personenfotos?",
+   "why": "Haftung bei Fotos Dritter.",
+   "type": "m",
+   "opts": [
+    "Nutzer bestätigt Rechte an Uploads",
+    "Hinweis auf Einwilligung Abgebildeter",
+    "Keine Nutzungsrechte für Betreiber außer Betrieb",
+    "Verbotene Inhalte in AGB"
+   ],
+   "rec": "abcd",
+   "recWhy": "Alle in AGB sinnvoll.",
+   "deps": [
+    "DS-01"
+   ]
+  },
+  {
+   "id": "DS-04",
+   "prio": "m",
+   "q": "Welche Moderation übernimmt der Betreiber?",
+   "why": "Pflichten bei Meldungen.",
+   "type": "s",
+   "opts": [
+    "Keine eigene Prüfung (Anbieter-Filter plus AGB)",
+    "Meldeweg und manuelle Sperrung",
+    "Automatische Prüfung"
+   ],
+   "rec": "b",
+   "recWhy": "Minimal sinnvoll."
+  },
+  {
+   "id": "SI-01",
+   "prio": "b",
+   "q": "Wie werden API-Keys gespeichert?",
+   "why": "Zentrales Sicherheitsrisiko des Produkts.",
+   "type": "s",
+   "opts": [
+    "Anwendungsseitige AES-256-GCM-Verschlüsselung mit Master-Key aus Secret, Schlüssel-ID für Rotation",
+    "Envelope-Encryption mit externem KMS/Vault",
+    "Klartext (nicht akzeptabel)"
+   ],
+   "rec": "a",
+   "recWhy": "Für den MVP praktikabel; KMS-Upgradepfad über Schlüssel-ID offen."
+  },
+  {
+   "id": "SI-02",
+   "prio": "b",
+   "q": "Dürfen gespeicherte Keys wieder angezeigt werden?",
+   "why": "Anzeige erhöht Leckrisiko.",
+   "type": "s",
+   "opts": [
+    "Nie, nur maskiert (letzte 4 Zeichen)",
+    "Anzeige nach erneuter MFA"
+   ],
+   "rec": "a",
+   "recWhy": "Sicherer; bei Verlust neuen Key hinterlegen.",
+   "deps": [
+    "AU-02"
+   ]
+  },
+  {
+   "id": "SI-03",
+   "prio": "b",
+   "q": "Wie wird Datentrennung zwischen Nutzern erzwungen?",
+   "why": "Kein Nutzer darf fremde Daten sehen.",
+   "type": "s",
+   "opts": [
+    "Zentrale Datenzugriffsschicht mit user_id in jeder Abfrage plus Tests",
+    "Zusätzlich Postgres Row-Level-Security"
+   ],
+   "rec": "a",
+   "recWhy": "Einfacher mit Drizzle; RLS später."
+  },
+  {
+   "id": "SI-04",
+   "prio": "m",
+   "q": "Der Betreiber kann Keys technisch entschlüsseln. Akzeptabel?",
+   "why": "Hintergrundläufe und Webhooks brauchen serverseitigen Zugriff.",
+   "type": "s",
+   "opts": [
+    "Ja, transparent kommunizieren",
+    "Nein, nutzerseitiges Passwort (verhindert Hintergrundläufe)"
+   ],
+   "rec": "a",
+   "recWhy": "Nötig für asynchrone Läufe.",
+   "deps": [
+    "GN-06"
+   ]
+  },
+  {
+   "id": "UX-01",
+   "prio": "m",
+   "q": "Welche Hauptbereiche hat die Navigation?",
+   "why": "Bestimmt Informationsarchitektur.",
+   "type": "m",
+   "opts": [
+    "Bibliothek",
+    "Studio (Ausführen)",
+    "History",
+    "Verbindungen (Anbieter)",
+    "Einstellungen/Konto",
+    "Dashboard-Startseite"
+   ],
+   "rec": "abcde",
+   "recWhy": "Dashboard später."
+  },
+  {
+   "id": "UX-02",
+   "prio": "m",
+   "q": "Wie wichtig ist mobile Nutzung?",
+   "why": "Kamera-Upload und Ergebnisansicht sind zentrale Mobil-Szenarien.",
+   "type": "s",
+   "opts": [
+    "Responsive Web genügt",
+    "Mobil-optimierte Kernabläufe",
+    "Installierbare PWA"
+   ],
+   "rec": "b",
+   "recWhy": "Pragmatisch."
+  },
+  {
+   "id": "UX-03",
+   "prio": "m",
+   "q": "Welches Barrierefreiheitsziel?",
+   "why": "Beeinflusst Komponentenauswahl und Tests.",
+   "type": "s",
+   "opts": [
+    "WCAG 2.2 AA als Ziel",
+    "Best Effort",
+    "Formale Prüfung"
+   ],
+   "rec": "a",
+   "recWhy": "Realistisch mit Standard-Komponenten."
+  },
+  {
+   "id": "KO-01",
+   "prio": "m",
+   "q": "Wie finanzieren Sie den Betrieb?",
+   "why": "Beeinflusst Registrierung und Limits.",
+   "type": "s",
+   "opts": [
+    "Kostenlos auf eigene Rechnung",
+    "Später Abo",
+    "Später Credits",
+    "Offen"
+   ],
+   "rec": "a",
+   "recWhy": "Für Einladungsbeta.",
+   "deps": [
+    "KT-03"
+   ]
+  },
+  {
+   "id": "KO-02",
+   "prio": "l",
+   "q": "Soll das Datenmodell Monetarisierung vorbereiten?",
+   "why": "Spätere Migration kostet Aufwand.",
+   "type": "s",
+   "opts": [
+    "Nein",
+    "Plan/Limits-Felder vorbereiten",
+    "Zahlungsintegration ab MVP"
+   ],
+   "rec": "b",
+   "recWhy": "Günstig und flexibel.",
+   "deps": [
+    "KO-01"
+   ]
+  },
+  {
+   "id": "KO-03",
+   "prio": "m",
+   "q": "Welche Nutzungslimits?",
+   "why": "Schützt gegen Kostenexplosion.",
+   "type": "m",
+   "opts": [
+    "Speicherplatz",
+    "Läufe pro Tag",
+    "Uploads pro Tag",
+    "Anzahl Templates",
+    "Keine"
+   ],
+   "rec": "abc",
+   "recWhy": "Pragmatisch."
+  },
+  {
+   "id": "OP-01",
+   "prio": "b",
+   "q": "Wo wird das Docker-Image betrieben?",
+   "why": "Beeinflusst Timeouts, Kosten, Webhooks und Betriebsaufwand.",
+   "type": "s",
+   "opts": [
+    "Eigener VPS/Server (z. B. Hetzner) mit Docker/Coolify",
+    "Container-PaaS (Fly.io, Railway, Render)",
+    "Vercel",
+    "Noch offen"
+   ],
+   "rec": "a",
+   "recWhy": "Günstig, EU, keine Serverless-Timeouts; dafür mehr Betriebsverantwortung."
+  },
+  {
+   "id": "OP-02",
+   "prio": "m",
+   "q": "Wo läuft PostgreSQL?",
+   "why": "Backups und Wiederherstellung hängen daran.",
+   "type": "s",
+   "opts": [
+    "Eigener Container auf dem Server",
+    "Managed Postgres (z. B. Neon, Supabase, Anbieter-eigen)"
+   ],
+   "rec": "b",
+   "recWhy": "Backups ausgelagert.",
+   "deps": [
+    "OP-01",
+    "OP-04"
+   ]
+  },
+  {
+   "id": "OP-03",
+   "prio": "m",
+   "q": "Welches Monitoring?",
+   "why": "Frühwarnung bei Fehlern.",
+   "type": "m",
+   "opts": [
+    "Strukturierte Logs",
+    "Error-Tracking (Sentry/GlitchTip)",
+    "Uptime-Check",
+    "Metriken zu Läufen"
+   ],
+   "rec": "abc",
+   "recWhy": "Genügt."
+  },
+  {
+   "id": "OP-04",
+   "prio": "m",
+   "q": "Welche Backup-Ziele (RPO/RTO)?",
+   "why": "Definiert Aufwand für Datenwiederherstellung.",
+   "type": "s",
+   "opts": [
+    "Tägliche DB-Backups, 7 Tage, regelmäßig Restore-Test",
+    "Point-in-Time-Recovery",
+    "Manuell"
+   ],
+   "rec": "a",
+   "recWhy": "RPO 24 h, RTO einige Stunden realistisch."
+  },
+  {
+   "id": "OP-05",
+   "prio": "b",
+   "q": "Wie wird E-Mail versendet?",
+   "why": "Benötigt für Verifizierung und Reset.",
+   "type": "s",
+   "opts": [
+    "Transaktionsmail-Dienst (z. B. Resend, Postmark; EU-Region prüfen)",
+    "Eigener SMTP",
+    "Keine E-Mails"
+   ],
+   "rec": "a",
+   "recWhy": "Zuverlässig.",
+   "deps": [
+    "AU-04"
+   ]
+  },
+  {
+   "id": "QA-01",
+   "prio": "m",
+   "q": "Welche Teststrategie?",
+   "why": "Anbieteraufrufe kosten Geld und sollten gemockt werden.",
+   "type": "m",
+   "opts": [
+    "Unit-Tests (Vitest)",
+    "Integrationstests mit echter Postgres",
+    "E2E-Tests (Playwright) mit gemockten Anbietern",
+    "Manueller Live-Smoke-Test",
+    "Typecheck und Lint in CI"
+   ],
+   "rec": "abcde",
+   "recWhy": "Pyramide mit Mocks."
+  },
+  {
+   "id": "QA-02",
+   "prio": "b",
+   "q": "Woran erkennen Sie, dass der MVP abgenommen ist? (3–5 Kriterien)",
+   "why": "Konkrete Abnahmekriterien ersetzen Bauchgefühl.",
+   "type": "m",
+   "deps": [
+    "MVP-01"
+   ],
+   "opts": [
+    "Upload → Template anwenden → Ergebnis erscheint in der History, ohne manuelle Hilfe",
+    "Keine fremden Daten sichtbar (Datentrennung getestet)",
+    "API-Key wird verschlüsselt gespeichert und nie angezeigt",
+    "Ein Fehllauf erzeugt keine Doppelkosten",
+    "Läuft auf dem Ziel-Hosting per Docker"
+   ],
+   "rec": "abcd",
+   "recWhy": "Deckt Kernablauf, Sicherheit und Kostenrisiko ab; konkrete Zahlen ggf. als eigene Antwort ergänzen."
+  },
+  {
+   "id": "QA-03",
+   "prio": "l",
+   "q": "Welche Qualitätsziele gelten?",
+   "why": "Messbare Mindestwerte.",
+   "type": "m",
+   "opts": [
+    "Ladezeit Kernseiten unter 2 s",
+    "Verfügbarkeit best effort",
+    "Mobil-Lighthouse-Wert",
+    "Sicherheitsprüfung vor Start"
+   ],
+   "rec": "ad",
+   "recWhy": "Realistisch."
+  },
+  {
+   "id": "QA-04",
+   "prio": "m",
+   "q": "Wie werden Live-Tests bezahlt?",
+   "why": "Echte Läufe kosten Guthaben.",
+   "type": "s",
+   "opts": [
+    "Eigener Testaccount mit Budgetlimit",
+    "Ausschließlich Mocks"
+   ],
+   "rec": "a",
+   "recWhy": "Mindestens ein Live-Test."
+  },
+  {
+   "id": "DE-01",
+   "prio": "m",
+   "q": "Welche Wirkung soll das Portal haben?",
+   "why": "Grundlage der drei Designrichtungen.",
+   "type": "m",
+   "opts": [
+    "Professionell, sachlich",
+    "Kreatives Studio",
+    "Minimalistisch",
+    "Verspielt",
+    "Werkzeugartig / dicht"
+   ]
+  },
+  {
+   "id": "DE-02",
+   "prio": "m",
+   "q": "Visuelle Vorbilder (Produkte, URLs)?",
+   "why": "Bildsprache und Interaktion.",
+   "type": "m",
+   "opts": [
+    "Linear (dicht, tastaturgesteuert)",
+    "Notion (ruhig, dokumentartig)",
+    "Figma / Canva (kreatives Werkzeug)",
+    "Midjourney-Web / Krea (bildzentriert)",
+    "fal.ai-Playground (technisch)"
+   ]
+  },
+  {
+   "id": "DE-03",
+   "prio": "m",
+   "q": "Hell- oder Dunkelmodus?",
+   "why": "Medienvorschauen wirken je nach Modus anders.",
+   "type": "s",
+   "opts": [
+    "Nur dunkel",
+    "Nur hell",
+    "Beides, folgt System"
+   ],
+   "rec": "c",
+   "recWhy": "Gängig."
+  },
+  {
+   "id": "DE-04",
+   "prio": "m",
+   "q": "Gewünschte Informationsdichte?",
+   "why": "Bibliothek und History.",
+   "type": "s",
+   "opts": [
+    "Kompakt",
+    "Ausgewogen",
+    "Luftig"
+   ]
+  },
+  {
+   "id": "DE-05",
+   "prio": "m",
+   "q": "Typografische Richtung?",
+   "why": "Lesbarkeit langer Prompts.",
+   "type": "m",
+   "opts": [
+    "Neutrale Sans-Serif",
+    "Serifenbetonte Überschriften",
+    "Monospace für Prompts"
+   ],
+   "rec": "ac",
+   "recWhy": "Gute Lesbarkeit."
+  },
+  {
+   "id": "DE-06",
+   "prio": "m",
+   "q": "Bevorzugte Navigation?",
+   "why": "Haupt-Layout.",
+   "type": "s",
+   "opts": [
+    "Seitenleiste",
+    "Obere Leiste",
+    "Befehlspalette mit Tastenkürzel"
+   ]
+  },
+  {
+   "id": "DE-07",
+   "prio": "m",
+   "q": "Wie sollen Medien dargestellt werden?",
+   "why": "Raster, Liste, Vergleich.",
+   "type": "m",
+   "opts": [
+    "Raster",
+    "Liste mit Details",
+    "Vorher/Nachher-Schieberegler",
+    "Große Einzelansicht"
+   ]
+  },
+  {
+   "id": "ZG-04",
+   "prio": "m",
+   "q": "Bauen Sie das Portal primär für sich selbst oder für eine andere Zielgruppe?",
+   "why": "Selbstnutzung erlaubt schnelle Validierung; fremde Zielgruppen brauchen früh Nutzerforschung.",
+   "type": "s",
+   "opts": [
+    "Primär für mich, evtl. später für andere",
+    "Für eine konkrete, bekannte Gruppe",
+    "Für ein noch unbekanntes Publikum"
+   ],
+   "rec": "a",
+   "recWhy": "Schnellstes Feedback, kleinste Risiken.",
+   "deps": [
+    "ZG-01"
+   ]
+  },
+  {
+   "id": "NV-03",
+   "prio": "m",
+   "q": "Woran würden Sie erkennen, dass das Projekt gestoppt oder neu ausgerichtet werden sollte?",
+   "why": "Ein Stopp-Kriterium verhindert endloses Weiterbauen ohne Nutzen.",
+   "type": "m",
+   "deps": [
+    "NV-02"
+   ],
+   "opts": [
+    "Ich nutze es selbst nach 3 Monaten nicht regelmäßig",
+    "Kernablauf funktioniert technisch nicht zuverlässig (Anbieter)",
+    "Laufende Kosten übersteigen den Nutzen",
+    "Ein bestehendes Produkt deckt den Bedarf vollständig ab"
+   ],
+   "rec": "ab",
+   "recWhy": "Früh beobachtbar und ehrlich messbar."
+  },
+  {
+   "id": "KT-04",
+   "prio": "m",
+   "q": "Braucht der Betreiber eine Admin-Oberfläche?",
+   "why": "Eine Admin-Rolle schafft Berechtigungs- und Datenschutzfragen (Zugriff auf Nutzerdaten).",
+   "type": "s",
+   "opts": [
+    "Keine, Verwaltung per Datenbank/CLI",
+    "Minimale Admin-Seite (Nutzer sperren/löschen)",
+    "Volle Admin-Oberfläche"
+   ],
+   "rec": "a",
+   "recWhy": "Für eine Einladungsbeta ausreichend.",
+   "deps": [
+    "KT-03",
+    "DS-04"
+   ]
+  },
+  {
+   "id": "AU-07",
+   "prio": "m",
+   "q": "Wie lange bleiben Sitzungen gültig und wie werden Geräte verwaltet?",
+   "why": "Lange Sitzungen sind bequem, erhöhen aber das Missbrauchsrisiko bei gespeicherten Keys.",
+   "type": "s",
+   "opts": [
+    "Kurze Sitzung (z. B. 24 h), Neuanmeldung häufig",
+    "30 Tage mit Geräte-/Sitzungsübersicht",
+    "Dauerhaft angemeldet"
+   ],
+   "rec": "b",
+   "recWhy": "Komfortabel; Übersicht erlaubt Abmelden fremder Geräte.",
+   "deps": [
+    "AU-02"
+   ]
+  },
+  {
+   "id": "TP-06",
+   "prio": "m",
+   "q": "Variablensyntax in Prompts?",
+   "why": "Beeinflusst Editor, Parser und Import/Export. Als reversible Detailentscheidung wurde {{name}} angenommen.",
+   "type": "s",
+   "opts": [
+    "{{name}} (Mustache-Stil)",
+    "[name]",
+    "Editor mit Variablen-Chips, Syntax intern"
+   ],
+   "rec": "a",
+   "recWhy": "Verbreitet, leicht parsbar, im Prompt gut lesbar.",
+   "deps": [
+    "TP-02"
+   ]
+  },
+  {
+   "id": "KS-04",
+   "prio": "m",
+   "q": "Favoriten, zuletzt benutzt, Anpinnen?",
+   "why": "Schnellzugriff erhöht den Alltagsnutzen bei vielen Templates.",
+   "type": "m",
+   "opts": [
+    "Favoriten",
+    "Zuletzt verwendet",
+    "Nutzungszähler",
+    "Anpinnen"
+   ],
+   "rec": "ab",
+   "recWhy": "Billig umzusetzen, hoher Nutzen.",
+   "deps": [
+    "KS-02"
+   ]
+  },
+  {
+   "id": "VE-05",
+   "prio": "l",
+   "q": "Soll ein Template-Verlauf (Änderungshistorie) für Nutzer sichtbar sein?",
+   "why": "Unterscheidet sich von Läufe-History und Snapshots.",
+   "type": "s",
+   "opts": [
+    "Nein",
+    "Ja, mit Wiederherstellen"
+   ],
+   "rec": "a",
+   "recWhy": "Snapshots im Lauf genügen im MVP.",
+   "deps": [
+    "VE-01",
+    "VE-02"
+   ]
+  },
+  {
+   "id": "PV-06",
+   "prio": "m",
+   "q": "Ein oder mehrere API-Keys pro Anbieter und Nutzer?",
+   "why": "Mehrere Keys brauchen Benennung, Auswahl pro Lauf und Verwaltung.",
+   "type": "s",
+   "opts": [
+    "Ein Key pro Anbieter",
+    "Mehrere benannte Keys"
+   ],
+   "rec": "a",
+   "recWhy": "Einfacher; später erweiterbar.",
+   "deps": [
+    "SI-01"
+   ]
+  },
+  {
+   "id": "PV-07",
+   "prio": "l",
+   "q": "Welche weiteren Anbieter sind später denkbar?",
+   "why": "Nur Richtungsgeber für die Adapterschnittstelle, nicht für den MVP.",
+   "type": "m",
+   "opts": [
+    "Replicate",
+    "OpenAI",
+    "Google (Gemini/Imagen/Veo)",
+    "Black Forest Labs",
+    "Runway / Luma / Stability"
+   ],
+   "deps": [
+    "PV-05"
+   ]
+  },
+  {
+   "id": "MF-04",
+   "prio": "l",
+   "q": "Was passiert, wenn ein Modell beim Anbieter wegfällt oder sich ändert?",
+   "why": "Anbieter benennen und entfernen Modelle; Templates dürfen nicht stillschweigend brechen.",
+   "type": "s",
+   "opts": [
+    "Template markieren und Migration anbieten",
+    "Automatischer Ersatz",
+    "Ignorieren"
+   ],
+   "rec": "a",
+   "recWhy": "Transparent und sicher.",
+   "deps": [
+    "PV-05",
+    "TP-05"
+   ]
+  },
+  {
+   "id": "GN-07",
+   "prio": "m",
+   "q": "Wie viele Ergebnisse darf ein Lauf erzeugen?",
+   "why": "Mehrere Varianten vervielfachen Kosten und Speicher.",
+   "type": "s",
+   "opts": [
+    "Genau eines",
+    "Anzahl wählbar, soweit das Modell es unterstützt",
+    "Batch über mehrere Eingabebilder"
+   ],
+   "rec": "b",
+   "recWhy": "Modellparameter; Kostenhinweis nötig.",
+   "deps": [
+    "GN-05"
+   ]
+  },
+  {
+   "id": "ER-05",
+   "prio": "m",
+   "q": "Nach welcher Zeit gilt ein Auftrag als hängend?",
+   "why": "Verhindert dauerhaft „laufende“ Einträge und Unklarheit über Kosten.",
+   "type": "s",
+   "opts": [
+    "Fest 10 Minuten",
+    "Fest 30 Minuten",
+    "Je Modelltyp (Video länger)"
+   ],
+   "rec": "c",
+   "recWhy": "Realistisch je Modellart.",
+   "deps": [
+    "GN-01"
+   ]
+  },
+  {
+   "id": "HI-05",
+   "prio": "m",
+   "q": "Welche Filter braucht die History?",
+   "why": "Mit vielen Läufen ist Wiederfinden zentral.",
+   "type": "m",
+   "opts": [
+    "Template",
+    "Modell/Anbieter",
+    "Datum",
+    "Status",
+    "Favoriten",
+    "Volltext"
+   ],
+   "rec": "abcd",
+   "recWhy": "Deckt typische Fälle ab.",
+   "deps": [
+    "HI-01"
+   ]
+  },
+  {
+   "id": "DS-05",
+   "prio": "m",
+   "q": "Welches Tracking bzw. welche Cookies?",
+   "why": "Cookie-Banner und Einwilligung entfallen ohne Tracking.",
+   "type": "s",
+   "opts": [
+    "Keine Analytics, nur technisch notwendige Cookies",
+    "Datenschutzfreundliche Statistik (z. B. selbst gehostet)",
+    "Gängige Analytics"
+   ],
+   "rec": "a",
+   "recWhy": "Einfachste rechtliche Lage.",
+   "deps": [
+    "DS-01"
+   ]
+  },
+  {
+   "id": "SI-05",
+   "prio": "b",
+   "q": "Was darf nie geloggt werden, was wird auditiert?",
+   "why": "Logs sind ein häufiger Leckkanal für Keys und private Prompts.",
+   "type": "m",
+   "opts": [
+    "Keine Keys, Tokens oder Passwörter in Logs",
+    "Keine Prompts oder Bild-URLs in Logs",
+    "Audit-Log für Anmeldungen und Key-Änderungen",
+    "Log-Aufbewahrung begrenzen (z. B. 30 Tage)"
+   ],
+   "rec": "abcd",
+   "recWhy": "Alles sinnvoll und günstig.",
+   "deps": [
+    "SI-01"
+   ]
+  },
+  {
+   "id": "UX-04",
+   "prio": "m",
+   "q": "Welche Sprachen?",
+   "why": "Spätere Internationalisierung ist teuer, wenn Texte hartcodiert sind.",
+   "type": "s",
+   "opts": [
+    "Nur Deutsch",
+    "Deutsch und Englisch",
+    "i18n-Struktur ab Start, Inhalte zunächst Deutsch"
+   ],
+   "rec": "c",
+   "recWhy": "Billig jetzt, teuer später."
+  },
+  {
+   "id": "UX-05",
+   "prio": "m",
+   "q": "Wie läuft das Onboarding?",
+   "why": "Neue Nutzer müssen Anbieter-Key, Template und ersten Lauf erreichen.",
+   "type": "s",
+   "opts": [
+    "Leerer Zustand mit Anleitung",
+    "Geführte Einrichtung (Anbieter → Beispiel-Template → erster Lauf)",
+    "Vorbefüllte Beispiel-Templates"
+   ],
+   "rec": "b",
+   "recWhy": "Führt direkt zum Kernablauf.",
+   "deps": [
+    "MVP-01"
+   ]
+  },
+  {
+   "id": "KO-04",
+   "prio": "m",
+   "q": "Sollen Kosten pro Lauf angezeigt werden?",
+   "why": "Preise ändern sich; nur anzeigen, was belegbar ist.",
+   "type": "s",
+   "opts": [
+    "Nein, Kosten beim Anbieter einsehen",
+    "Anzeige, wenn die Anbieter-API Kosten liefert",
+    "Eigene Preistabelle pflegen"
+   ],
+   "rec": "b",
+   "recWhy": "Keine erfundenen Preise.",
+   "deps": [
+    "GN-05"
+   ]
+  },
+  {
+   "id": "OP-06",
+   "prio": "m",
+   "q": "Wie werden Builds und Docker-Images erzeugt?",
+   "why": "Reproduzierbare Auslieferung und Tests vor jedem Release.",
+   "type": "s",
+   "opts": [
+    "CI (z. B. GitHub Actions): Tests, Image-Build, Registry",
+    "Manueller Build lokal"
+   ],
+   "rec": "a",
+   "recWhy": "Verhindert fehlerhafte Releases.",
+   "deps": [
+    "OP-01",
+    "QA-01"
+   ]
+  }
+ ],
+ "project": "myprompt.space"
+}
